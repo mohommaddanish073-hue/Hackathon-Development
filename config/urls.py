@@ -19,9 +19,9 @@ from django.views.generic import TemplateView
 urlpatterns = [
     # Django admin (built-in).
     path("admin/", admin.site.urls),
-    # Temporary foundation-check page. The real landing page arrives in Phase 4.
+    # Public landing page.
     path("", TemplateView.as_view(template_name="landing/home.html"), name="home"),
-    # App-level URL modules. Routes are added in later phases.
+    # App-level URL modules.
     path("accounts/", include("accounts.urls")),
     path("projects/", include("projects.urls")),
     path("dashboard/", include("dashboard.urls")),

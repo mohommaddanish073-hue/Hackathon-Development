@@ -20,18 +20,19 @@
         </ul>
       </div>
       <div class="site-footer__col">
-        <h4 class="site-footer__heading">Company</h4>
+        <h4 class="site-footer__heading">Account</h4>
         <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Help Centre</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+          <li><a href="{% url 'accounts:signup' %}">Create Account</a></li>
+          <li><a href="{% url 'dashboard:home' %}">Dashboard</a></li>
         </ul>
       </div>
       <div class="site-footer__col">
-        <h4 class="site-footer__heading">Legal</h4>
+        <h4 class="site-footer__heading">Explore</h4>
         <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#problem-solution">The Problem</a></li>
+          <li><a href="#demo">Try the Demo</a></li>
+          <li><a href="#final-cta">Get Started</a></li>
         </ul>
       </div>
     </nav>

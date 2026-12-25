@@ -1,12 +1,19 @@
 """URL routes for the analyzer app."""
 
 from django.urls import path
+from django.views.generic import RedirectView
 
 from . import views
 
 app_name = "analyzer"
 
 urlpatterns = [
+    # /analyzer/ has no page of its own. Send it to the analysis entry page.
+    path(
+        "",
+        RedirectView.as_view(pattern_name="dashboard:analysis", permanent=False),
+        name="index",
+    ),
     path("run/<int:project_pk>/", views.run_analysis_view, name="run"),
     path("results/<int:analysis_pk>/", views.analysis_results_view, name="results"),
     path("questions/generate/<int:analysis_pk>/", views.generate_questions_view, name="generate_questions"),
