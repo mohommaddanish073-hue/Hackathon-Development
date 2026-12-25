@@ -1,0 +1,73 @@
+{# Requirement transformation animation. Decorative and demonstrative only. #}
+<section class="transform-section" id="transform-animation" aria-labelledby="transform-heading">
+  <div class="container clarus-container">
+    <div class="transform-section__head">
+      <p class="clarus-overline">How CLARUS helps</p>
+      <h2 id="transform-heading" class="transform-section__title">From a vague request to a clear plan.</h2>
+      <p class="transform-section__lead">Watch a real-looking client message become organised requirements and a structured brief.</p>
+    </div>
+
+    <div class="transform" data-transform>
+      <div class="transform__request" data-transform-request>
+        <p class="transform__label">Client request</p>
+        <p class="transform__quote">"Build a modern e-commerce website for my clothing business with payment options. Complete it ASAP."</p>
+      </div>
+
+      <div class="transform__scan" aria-hidden="true">
+        <span class="transform__scan-beam"></span>
+      </div>
+
+      <div class="transform__cards" data-transform-cards>
+        <article class="transform-card transform-card--confirmed" data-transform-card>
+          <header class="transform-card__head">
+            <span class="badge badge-status badge-confirmed"><i class="bi bi-check2" aria-hidden="true"></i> Confirmed</span>
+          </header>
+          <ul class="transform-card__list">
+            <li>E-commerce website</li>
+            <li>Clothing business</li>
+            <li>Payment functionality</li>
+          </ul>
+        </article>
+
+        <article class="transform-card transform-card--unclear" data-transform-card>
+          <header class="transform-card__head">
+            <span class="badge badge-status badge-unclear"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Unclear</span>
+          </header>
+          <ul class="transform-card__list">
+            <li>Meaning of modern design</li>
+            <li>Exact payment methods</li>
+            <li>Meaning of ASAP</li>
+          </ul>
+        </article>
+
+        <article class="transform-card transform-card--missing" data-transform-card>
+          <header class="transform-card__head">
+            <span class="badge badge-status badge-missing"><i class="bi bi-x" aria-hidden="true"></i> Missing</span>
+          </header>
+          <ul class="transform-card__list">
+            <li>Number of pages</li>
+            <li>Required content</li>
+            <li>Exact delivery date</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="transform__brief" data-transform-brief>
+        <div class="transform__brief-head">
+          <span class="transform__brief-title">Project brief preview</span>
+          <span class="badge badge-status badge-tbc">TBC</span>
+        </div>
+        <ul class="transform__brief-list">
+          <li><strong>Goal:</strong> E-commerce site for a clothing business</li>
+          <li><strong>Confirmed:</strong> 3 requirements</li>
+          <li><strong>To clarify:</strong> 3 items</li>
+          <li><strong>To collect:</strong> 3 items</li>
+        </ul>
+      </div>
+
+      <button class="transform__replay" type="button" data-transform-replay>
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Replay
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+{# Interactive product demo. Frontend only, predefined data. #}
+<section class="demo" id="demo" aria-labelledby="demo-heading">
+  <div class="container clarus-container">
+    <div class="demo__head">
+      <p class="clarus-overline">Interactive demo</p>
+      <h2 id="demo-heading" class="demo__title">Try CLARUS in your browser.</h2>
+      <p class="demo__lead">This demo uses predefined sample results. No real analysis runs here.</p>
+    </div>
+
+    <div class="demo__panel" data-demo>
+      <div class="demo__label">Interactive Demo – Sample Results</div>
+
+      <label class="demo__field-label" for="demo-request">Sample client request</label>
+      <textarea id="demo-request" class="demo__textarea" rows="3" readonly>Build a modern e-commerce website for my clothing business with payment options. Complete it ASAP.</textarea>
+
+      <div class="demo__actions">
+        <button class="btn btn-primary" type="button" data-demo-analyse>Analyse Demo</button>
+        <button class="btn btn-outline-secondary" type="button" data-demo-reset hidden>Reset</button>
+      </div>
+
+      <div class="demo__loading" data-demo-loading hidden>
+        <span class="demo__spinner" aria-hidden="true"></span>
+        <span>Analysing sample request…</span>
+      </div>
+
+      <div class="demo__results" data-demo-results hidden>
+        <div class="demo__result-grid">
+          <article class="demo__result demo__result--confirmed">
+            <header class="demo__result-head">
+              <span class="badge badge-status badge-confirmed"><i class="bi bi-check2" aria-hidden="true"></i> Confirmed (3)</span>
+            </header>
+            <ul class="demo__result-list" data-demo-confirmed></ul>
+          </article>
+
+          <article class="demo__result demo__result--unclear">
+            <header class="demo__result-head">
+              <span class="badge badge-status badge-unclear"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Unclear (3)</span>
+            </header>
+            <ul class="demo__result-list" data-demo-unclear></ul>
+          </article>
+
+          <article class="demo__result demo__result--missing">
+            <header class="demo__result-head">
+              <span class="badge badge-status badge-missing"><i class="bi bi-x" aria-hidden="true"></i> Missing (3)</span>
+            </header>
+            <ul class="demo__result-list" data-demo-missing></ul>
+          </article>
+        </div>
+
+        <div class="demo__brief">
+          <div class="demo__brief-head">
+            <span class="demo__brief-title">Project brief preview</span>
+            <span class="badge badge-status badge-tbc">TBC</span>
+          </div>
+          <ul class="demo__brief-list">
+            <li><strong>Goal:</strong> E-commerce site for a clothing business</li>
+            <li><strong>Confirmed:</strong> 3 requirements</li>
+            <li><strong>To clarify:</strong> 3 items</li>
+            <li><strong>To collect:</strong> 3 items</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

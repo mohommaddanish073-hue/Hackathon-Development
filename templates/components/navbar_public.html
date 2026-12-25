@@ -1,0 +1,48 @@
+{% load static %}
+{# Public navigation bar. Included by pages that use the public layout. #}
+<header class="site-header" data-site-header>
+  <div class="container clarus-container site-header__inner">
+    <a class="brand" href="{% url 'home' %}" aria-label="CLARUS home">
+      <img src="{% static 'images/clarus-logo.svg' %}" alt="CLARUS" width="120" height="32">
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="{% url 'home' %}" data-nav-link>Home</a></li>
+        <li><a class="site-nav__link" href="#how-it-works" data-nav-link>How It Works</a></li>
+        <li><a class="site-nav__link" href="#features" data-nav-link>Features</a></li>
+        <li><a class="site-nav__link" href="#for-clients" data-nav-link>For Clients</a></li>
+        <li><a class="site-nav__link" href="#for-freelancers" data-nav-link>For Freelancers</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-nav__actions">
+      <a class="site-nav__ghost" href="/accounts/login/">Log in</a>
+      <a class="btn btn-primary btn-sm site-nav__cta" href="/accounts/signup/">Get Started</a>
+      <button class="site-nav__hamburger" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  {# Mobile drawer #}
+  <div class="mobile-menu" data-mobile-menu id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__backdrop" data-menu-close></div>
+    <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Main menu">
+      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Close menu">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+      <ul class="mobile-menu__list">
+        <li><a class="mobile-menu__link" href="{% url 'home' %}" data-menu-link>Home</a></li>
+        <li><a class="mobile-menu__link" href="#how-it-works" data-menu-link>How It Works</a></li>
+        <li><a class="mobile-menu__link" href="#features" data-menu-link>Features</a></li>
+        <li><a class="mobile-menu__link" href="#for-clients" data-menu-link>For Clients</a></li>
+        <li><a class="mobile-menu__link" href="#for-freelancers" data-menu-link>For Freelancers</a></li>
+      </ul>
+      <div class="mobile-menu__actions">
+        <a class="btn btn-outline-secondary w-100" href="/accounts/login/">Log in</a>
+        <a class="btn btn-primary w-100" href="/accounts/signup/">Get Started</a>
+      </div>
+    </div>
+  </div>
+</header>
