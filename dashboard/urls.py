@@ -1,11 +1,15 @@
 """URL routes for the dashboard app.
 
-Routes are added in the dashboard phase. Included by config/urls.py
-at /dashboard/.
+Included by config/urls.py at /dashboard/.
 """
 
-from django.urls import path  # noqa: F401  (used when routes are added)
+from django.urls import path
+
+from . import views
 
 app_name = "dashboard"
 
-urlpatterns = []
+urlpatterns = [
+    path("", views.dashboard_home, name="home"),
+]
+

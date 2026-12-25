@@ -14,6 +14,16 @@
 {% endblock %}
 
 {% block content %}
+{% if messages %}
+  <div class="container clarus-container pt-3">
+    {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'success' %}success{% else %}info{% endif %} alert-dismissible fade show mb-0" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
 {% include "components/hero_section.html" %}
 {% include "components/requirement_transform.html" %}
 {% include "components/problem_solution.html" %}

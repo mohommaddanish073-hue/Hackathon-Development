@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Log in | CLARUS{% endblock %}
+{% block meta_description %}Log in to your CLARUS account to analyze project requests and manage your project briefs.{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-brand-row">
+      <a class="brand" href="{% url 'home' %}" aria-label="CLARUS home">
+        <img src="{% static 'images/clarus-mark.svg' %}" alt="" width="30" height="30">
+        <span class="brand__name">CLARUS</span>
+      </a>
+      <a class="auth-back-link" href="{% url 'home' %}">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to home
+      </a>
+    </div>
+
+    <p class="auth-eyebrow">Welcome back</p>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Log in to continue with your projects.</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="auth-alert {% if message.tags == 'success' %}auth-alert--success{% elif message.tags == 'error' %}auth-alert--error{% else %}auth-alert--info{% endif %}" role="alert">
+          <i class="bi {% if message.tags == 'success' %}bi-check-circle{% elif message.tags == 'error' %}bi-exclamation-circle{% else %}bi-info-circle{% endif %}" aria-hidden="true"></i>
+          <span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      <div class="auth-alert auth-alert--error" role="alert">
+        <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+        <div>
+          {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <form method="post" action="" data-auth-form novalidate>
+      {% csrf_token %}
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+
+      {# Email Address #}
+      <div class="auth-field">
+        <label class="auth-label" for="id_email">Email Address</label>
+        <input
+          type="email"
+          name="email"
+          id="id_email"
+          class="auth-input{% if form.email.errors %} is-invalid{% endif %}"
+          placeholder="you@example.com"
+          autocomplete="email"
+          value="{{ form.email.value|default:'' }}"
+          required
+        >
+        {% for error in form.email.errors %}
+          <p class="auth-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ error }}</span></p>
+        {% endfor %}
+      </div>
+
+      {# Password #}
+      <div class="auth-field">
+        <label class="auth-label" for="id_password">Password</label>
+        <div class="auth-password-wrap">
+          <input
+            type="password"
+            name="password"
+            id="id_password"
+            class="auth-input{% if form.password.errors %} is-invalid{% endif %}"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            type="button"
+            class="auth-password-toggle"
+            data-password-toggle="id_password"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        {% for error in form.password.errors %}
+          <p class="auth-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ error }}</span></p>
+        {% endfor %}
+      </div>
+
+      {# Remember me & Forgot password #}
+      <div class="auth-row-between">
+        <label class="auth-check" for="id_remember_me">
+          <input
+            type="checkbox"
+            name="remember_me"
+            id="id_remember_me"
+            {% if form.remember_me.value %}checked{% endif %}
+          >
+          <span>Remember me</span>
+        </label>
+        <a class="auth-link" href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-submit" data-loading-text="Logging in...">
+        Log in
+      </button>
+    </form>
+
+    <div class="auth-footer-links">
+      Don't have an account?
+      <a class="auth-link" href="{% url 'accounts:signup' %}">Sign up</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/auth.js' %}" defer></script>
+{% endblock %}

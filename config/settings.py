@@ -172,12 +172,18 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 
 # ---------------------------------------------------------------------------
+# Authentication redirects
+# ---------------------------------------------------------------------------
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "dashboard:home"
+LOGOUT_REDIRECT_URL = "home"
+
+
+# ---------------------------------------------------------------------------
 # Email (Django 6.1 configuration)
 # ---------------------------------------------------------------------------
 # Development prints emails to the terminal. No email is sent in Phase 3.
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+# Development prints emails to the terminal. No real email is sent locally.
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
