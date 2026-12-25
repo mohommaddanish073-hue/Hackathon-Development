@@ -1,0 +1,116 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block dashboard_title %}My Profile{% endblock %}
+
+{% block dashboard_content %}
+<section class="dash-welcome">
+  <div>
+    <p class="dash-welcome__eyebrow"><i class="bi bi-person" aria-hidden="true"></i> Account</p>
+    <h1 class="dash-welcome__title">My Profile</h1>
+    <p class="dash-welcome__subtitle">View your CLARUS account details and update your name or role.</p>
+  </div>
+  <span class="auth-role-badge">
+    <i class="bi {% if profile.role == 'freelancer' %}bi-code-square{% else %}bi-person-check{% endif %}" aria-hidden="true"></i>
+    {{ profile.get_role_display }}
+  </span>
+</section>
+
+<div class="dash-content-grid mb-0">
+  <section class="dash-card">
+    <div class="dash-card__head">
+      <h2 class="dash-card__title">Edit Profile Details</h2>
+    </div>
+
+    <form method="post" action="" data-auth-form novalidate>
+      {% csrf_token %}
+
+      <div class="auth-field">
+        <label class="auth-label" for="id_full_name">Full Name</label>
+        <input
+          type="text"
+          name="full_name"
+          id="id_full_name"
+          class="auth-input{% if form.full_name.errors %} is-invalid{% endif %}"
+          value="{{ form.full_name.value|default:'' }}"
+          autocomplete="name"
+          required
+        >
+        {% for error in form.full_name.errors %}
+          <p class="auth-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ error }}</span></p>
+        {% endfor %}
+      </div>
+
+      <fieldset class="auth-field border-0 p-0">
+        <legend class="auth-label">Account Role</legend>
+        <div class="auth-role-grid">
+          <label class="auth-role-option{% if form.role.value == 'client' %} is-selected{% endif %}" for="id_role_client">
+            <input
+              type="radio"
+              name="role"
+              id="id_role_client"
+              value="client"
+              {% if form.role.value == 'client' %}checked{% endif %}
+              required
+            >
+            <span>
+              <span class="auth-role-title"><i class="bi bi-person-check" aria-hidden="true"></i> Client</span>
+              <span class="auth-role-desc">I want to define and clarify my project requirements.</span>
+            </span>
+          </label>
+
+          <label class="auth-role-option{% if form.role.value == 'freelancer' %} is-selected{% endif %}" for="id_role_freelancer">
+            <input
+              type="radio"
+              name="role"
+              id="id_role_freelancer"
+              value="freelancer"
+              {% if form.role.value == 'freelancer' %}checked{% endif %}
+              required
+            >
+            <span>
+              <span class="auth-role-title"><i class="bi bi-code-square" aria-hidden="true"></i> Freelancer</span>
+              <span class="auth-role-desc">I want to understand client requirements and prepare clear project plans.</span>
+            </span>
+          </label>
+        </div>
+        {% for error in form.role.errors %}
+          <p class="auth-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ error }}</span></p>
+        {% endfor %}
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary" data-loading-text="Saving...">
+        Save Changes
+      </button>
+    </form>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card__head">
+      <h2 class="dash-card__title">Account Summary</h2>
+    </div>
+    <dl class="dash-meta-list">
+      <div class="dash-meta-row">
+        <dt>Full Name</dt>
+        <dd>{{ display_name }}</dd>
+      </div>
+      <div class="dash-meta-row">
+        <dt>Email Address</dt>
+        <dd>{{ request.user.email }}</dd>
+      </div>
+      <div class="dash-meta-row">
+        <dt>Role</dt>
+        <dd>{{ profile.get_role_display }}</dd>
+      </div>
+      <div class="dash-meta-row">
+        <dt>Account Created</dt>
+        <dd>{{ profile.created_at|date:"d M Y" }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>
+{% endblock %}
+
+{% block dashboard_js %}
+<script src="{% static 'js/auth.js' %}" defer></script>
+{% endblock %}

@@ -11,5 +11,9 @@ app_name = "dashboard"
 
 urlpatterns = [
     path("", views.dashboard_home, name="home"),
+    path("projects/", views.projects_view, name="projects"),
+    path("analysis/", views.analysis_view, name="analysis"),
+    path("questions/", views.questions_view, name="questions"),
+    path("profile/", views.dashboard_profile_view, name="profile"),
+    path("settings/", views.settings_view, name="settings"),
 ]
-

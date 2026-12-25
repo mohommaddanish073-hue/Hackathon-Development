@@ -1,0 +1,31 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_title %}Requirement Analysis{% endblock %}
+
+{% block dashboard_content %}
+<section class="dash-welcome">
+  <div>
+    <p class="dash-welcome__eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Upcoming feature</p>
+    <h1 class="dash-welcome__title">{{ role_content.cta_heading }}</h1>
+    <p class="dash-welcome__subtitle">{{ role_content.cta_text }}</p>
+  </div>
+  <span class="dash-phase-note">
+    <i class="bi bi-info-circle" aria-hidden="true"></i> Arriving in Phases 7–9
+  </span>
+</section>
+
+<section class="dash-card">
+  <div class="dash-empty">
+    <div class="dash-empty__icon" aria-hidden="true">
+      <i class="bi bi-cpu"></i>
+    </div>
+    <h2 class="dash-empty__title">AI Requirement Analysis is coming soon</h2>
+    <p class="dash-empty__text">
+      This page is ready to connect to the Client Request Input form (Phase 7), spaCy Text Processing Engine (Phase 8), and Gemini API extraction (Phase 9). No AI analysis runs yet in Phase 6.
+    </p>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard:home' %}">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Overview
+    </a>
+  </div>
+</section>
+{% endblock %}

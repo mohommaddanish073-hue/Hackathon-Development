@@ -1,0 +1,206 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_title %}Overview{% endblock %}
+
+{% block dashboard_content %}
+{# Personalized Welcome Section #}
+<section class="dash-welcome" aria-labelledby="welcome-heading">
+  <div>
+    <p class="dash-welcome__eyebrow">
+      <i class="bi {% if profile.role == 'freelancer' %}bi-code-square{% else %}bi-person-check{% endif %}" aria-hidden="true"></i>
+      {{ role_content.workspace_label }} · {{ profile.get_role_display }}
+    </p>
+    <h1 id="welcome-heading" class="dash-welcome__title">Welcome back, {{ first_name }}!</h1>
+    <p class="dash-welcome__subtitle">{{ role_content.subtitle }}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'dashboard:analysis' %}">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ role_content.cta_button }}
+  </a>
+</section>
+
+{# Real Statistics Cards (0 until Project & Analysis models arrive in later phases) #}
+<section class="dash-stats-grid" aria-label="Workspace statistics">
+  <article class="dash-stat-card">
+    <div class="dash-stat-card__top">
+      <span class="dash-stat-card__label">Total Projects</span>
+      <span class="dash-stat-icon dash-stat-icon--brand" aria-hidden="true">
+        <i class="bi bi-folder2-open"></i>
+      </span>
+    </div>
+    <div class="dash-stat-card__value">{{ stats.total_projects }}</div>
+    <p class="dash-stat-card__hint">Projects saved in your workspace.</p>
+  </article>
+
+  <article class="dash-stat-card">
+    <div class="dash-stat-card__top">
+      <span class="dash-stat-card__label">Total Analyses</span>
+      <span class="dash-stat-icon dash-stat-icon--info" aria-hidden="true">
+        <i class="bi bi-stars"></i>
+      </span>
+    </div>
+    <div class="dash-stat-card__value">{{ stats.total_analyses }}</div>
+    <p class="dash-stat-card__hint">Requirement analyses completed.</p>
+  </article>
+
+  <article class="dash-stat-card">
+    <div class="dash-stat-card__top">
+      <span class="dash-stat-card__label">Completed Projects</span>
+      <span class="dash-stat-icon dash-stat-icon--confirmed" aria-hidden="true">
+        <i class="bi bi-check2-circle"></i>
+      </span>
+    </div>
+    <div class="dash-stat-card__value">{{ stats.completed_projects }}</div>
+    <p class="dash-stat-card__hint">Projects marked ready or completed.</p>
+  </article>
+
+  <article class="dash-stat-card">
+    <div class="dash-stat-card__top">
+      <span class="dash-stat-card__label">Needs Attention</span>
+      <span class="dash-stat-icon dash-stat-icon--unclear" aria-hidden="true">
+        <i class="bi bi-exclamation-triangle"></i>
+      </span>
+    </div>
+    <div class="dash-stat-card__value">{{ stats.attention_projects }}</div>
+    <p class="dash-stat-card__hint">Projects with unclear or missing details.</p>
+  </article>
+</section>
+
+{# Primary Action Card #}
+<section class="dash-cta-card" aria-labelledby="primary-cta-heading">
+  <div>
+    <h2 id="primary-cta-heading" class="dash-cta-card__title">{{ role_content.cta_heading }}</h2>
+    <p class="dash-cta-card__text">{{ role_content.cta_text }}</p>
+  </div>
+  <a class="btn btn-primary btn-lg" href="{% url 'dashboard:analysis' %}">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ role_content.cta_button }}
+  </a>
+</section>
+
+{# Main 2-column content grid #}
+<div class="dash-content-grid">
+  {# Recent Projects #}
+  <section class="dash-card" aria-labelledby="recent-projects-heading">
+    <div class="dash-card__head">
+      <h2 id="recent-projects-heading" class="dash-card__title">Recent Projects</h2>
+      <a class="dash-card__link" href="{% url 'dashboard:projects' %}">View all</a>
+    </div>
+
+    {% if recent_projects %}
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Status</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for project in recent_projects %}
+              <tr>
+                <td>{{ project.title }}</td>
+                <td>{{ project.status }}</td>
+                <td>{{ project.updated_at|date:"d M Y" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="dash-empty">
+        <div class="dash-empty__icon" aria-hidden="true">
+          <i class="bi bi-folder-plus"></i>
+        </div>
+        <h3 class="dash-empty__title">No projects yet</h3>
+        <p class="dash-empty__text">
+          Your projects will appear here once you start analysing a project request.
+        </p>
+        <a class="btn btn-primary btn-sm" href="{% url 'dashboard:analysis' %}">
+          Start Your First Analysis
+        </a>
+      </div>
+    {% endif %}
+  </section>
+
+  {# Right column: Profile Preview #}
+  <section class="dash-card" aria-labelledby="profile-preview-heading">
+    <div class="dash-card__head">
+      <h2 id="profile-preview-heading" class="dash-card__title">Account Overview</h2>
+      <a class="dash-card__link" href="{% url 'dashboard:profile' %}">View profile</a>
+    </div>
+
+    <dl class="dash-meta-list">
+      <div class="dash-meta-row">
+        <dt>Full Name</dt>
+        <dd>{{ display_name }}</dd>
+      </div>
+      <div class="dash-meta-row">
+        <dt>Email</dt>
+        <dd>{{ request.user.email }}</dd>
+      </div>
+      <div class="dash-meta-row">
+        <dt>Role</dt>
+        <dd>{{ profile.get_role_display }}</dd>
+      </div>
+      <div class="dash-meta-row">
+        <dt>Member Since</dt>
+        <dd>{{ profile.created_at|date:"d M Y" }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>
+
+{# Quick Actions + Recent Activity #}
+<div class="dash-content-grid mb-0">
+  <section class="dash-card" aria-labelledby="quick-actions-heading">
+    <div class="dash-card__head">
+      <h2 id="quick-actions-heading" class="dash-card__title">Quick Actions</h2>
+    </div>
+    <div class="dash-quick-grid">
+      <a class="dash-quick-item" href="{% url 'dashboard:analysis' %}">
+        <span class="dash-stat-icon dash-stat-icon--brand" aria-hidden="true"><i class="bi bi-stars"></i></span>
+        <span>
+          <span class="d-block dash-quick-item__title">Start New Analysis</span>
+          <span class="dash-quick-item__desc">Preview the upcoming requirement input workflow.</span>
+        </span>
+      </a>
+      <a class="dash-quick-item" href="{% url 'dashboard:projects' %}">
+        <span class="dash-stat-icon dash-stat-icon--info" aria-hidden="true"><i class="bi bi-folder2-open"></i></span>
+        <span>
+          <span class="d-block dash-quick-item__title">View My Projects</span>
+          <span class="dash-quick-item__desc">Manage analysed requests and project briefs.</span>
+        </span>
+      </a>
+      <a class="dash-quick-item" href="{% url 'dashboard:questions' %}">
+        <span class="dash-stat-icon dash-stat-icon--unclear" aria-hidden="true"><i class="bi bi-chat-square-text"></i></span>
+        <span>
+          <span class="d-block dash-quick-item__title">Clarification Questions</span>
+          <span class="dash-quick-item__desc">Track open questions for unclear requirements.</span>
+        </span>
+      </a>
+      <a class="dash-quick-item" href="{% url 'dashboard:profile' %}">
+        <span class="dash-stat-icon dash-stat-icon--confirmed" aria-hidden="true"><i class="bi bi-person-gear"></i></span>
+        <span>
+          <span class="d-block dash-quick-item__title">Edit Profile</span>
+          <span class="dash-quick-item__desc">Update your display name and account role.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="dash-card" aria-labelledby="activity-heading">
+    <div class="dash-card__head">
+      <h2 id="activity-heading" class="dash-card__title">Recent Activity</h2>
+    </div>
+    <div class="dash-empty">
+      <div class="dash-empty__icon" aria-hidden="true">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <h3 class="dash-empty__title">No activity yet</h3>
+      <p class="dash-empty__text mb-0">
+        Real project and analysis updates will appear here once project tracking is added in later phases.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}
