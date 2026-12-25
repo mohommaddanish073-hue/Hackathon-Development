@@ -1,0 +1,130 @@
+{
+  "$meta": {
+    "name": "CLARUS Design Tokens",
+    "version": "1.0.0",
+    "phase": "Phase 2 — UI/UX Design",
+    "date": "2026-12-25",
+    "theme": "dark-only",
+    "note": "Design handoff tokens. These are not application code. Phase 3+ may copy these values into CSS variables and Figma variables."
+  },
+  "color": {
+    "surface": {
+      "base": "#080B14",
+      "subtle": "#0D1220",
+      "card": "#121A2A",
+      "elevated": "#182235",
+      "sidebar": "#0B101C",
+      "inset": "#0A0F1C",
+      "overlay": "rgba(2, 5, 12, 0.72)"
+    },
+    "text": {
+      "primary": "#F8FAFC",
+      "secondary": "#94A3B8",
+      "muted": "#7C8AA3",
+      "disabled": "#5A6880",
+      "inverse": "#080B14"
+    },
+    "border": {
+      "subtle": "#263449",
+      "strong": "#33455F",
+      "input": "#64748B",
+      "focus": "#818CF8"
+    },
+    "brand": {
+      "300": "#A5B4FC",
+      "400": "#818CF8",
+      "500": "#6366F1",
+      "600": "#4F46E5",
+      "700": "#4338CA",
+      "800": "#3730A3",
+      "soft": "#1A1F45",
+      "softBorder": "#2F3A7A"
+    },
+    "action": {
+      "dangerFill": "#B91C1C",
+      "dangerFillHover": "#991B1B",
+      "dangerText": "#FCA5A5",
+      "dangerBorder": "#6B262B",
+      "dangerHoverBg": "#2B1517"
+    },
+    "accent": {
+      "violet400": "#A78BFA",
+      "violet500": "#8B5CF6",
+      "violetSoft": "#251A47",
+      "cyan400": "#38BDF8",
+      "cyan300": "#7DD3FC",
+      "cyanSoft": "#0C2536"
+    },
+    "status": {
+      "confirmed": { "solid": "#22C55E", "text": "#4ADE80", "bg": "#0D2B1E", "border": "#1E6B45" },
+      "unclear": { "solid": "#F59E0B", "text": "#FBBF24", "bg": "#2A1F0B", "border": "#6B4A12" },
+      "missing": { "solid": "#EF4444", "text": "#FCA5A5", "bg": "#2B1517", "border": "#6B262B" },
+      "tbc": { "solid": "#8B5CF6", "text": "#C4B5FD", "bg": "#211A3A", "border": "#443378" },
+      "info": { "solid": "#38BDF8", "text": "#7DD3FC", "bg": "#0C2536", "border": "#1E5573" }
+    },
+    "priority": {
+      "high": { "text": "#FCA5A5", "bg": "#2B1517", "border": "#6B262B" },
+      "medium": { "text": "#FBBF24", "bg": "#2A1F0B", "border": "#6B4A12" },
+      "low": { "text": "#CBD5E1", "bg": "#172033", "border": "#33455F" }
+    },
+    "gradient": {
+      "logo": "linear-gradient(135deg, #818CF8 0%, #6366F1 55%, #8B5CF6 100%)",
+      "heroSpotlight": "radial-gradient(60% 60% at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(8, 11, 20, 0) 70%)"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": "Manrope, Inter, 'Segoe UI', system-ui, sans-serif",
+      "body": "Inter, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    },
+    "scale": {
+      "display-xl": { "mobile": "40px", "desktop": "64px", "weight": 800, "lineHeight": 1.05, "tracking": "-0.03em", "font": "display" },
+      "display": { "mobile": "36px", "desktop": "56px", "weight": 800, "lineHeight": 1.08, "tracking": "-0.025em", "font": "display" },
+      "h1": { "mobile": "30px", "desktop": "40px", "weight": 700, "lineHeight": 1.15, "tracking": "-0.02em", "font": "display" },
+      "h2": { "mobile": "24px", "desktop": "32px", "weight": 700, "lineHeight": 1.2, "tracking": "-0.015em", "font": "display" },
+      "h3": { "mobile": "20px", "desktop": "24px", "weight": 600, "lineHeight": 1.25, "tracking": "-0.01em", "font": "display" },
+      "h4": { "mobile": "18px", "desktop": "18px", "weight": 600, "lineHeight": 1.35, "tracking": "0", "font": "body" },
+      "body-lg": { "mobile": "16px", "desktop": "18px", "weight": 400, "lineHeight": 1.6, "tracking": "0", "font": "body" },
+      "body": { "mobile": "16px", "desktop": "16px", "weight": 400, "lineHeight": 1.6, "tracking": "0", "font": "body" },
+      "body-sm": { "mobile": "14px", "desktop": "14px", "weight": 400, "lineHeight": 1.5, "tracking": "0", "font": "body" },
+      "label": { "mobile": "14px", "desktop": "14px", "weight": 600, "lineHeight": 1.4, "tracking": "0", "font": "body" },
+      "caption": { "mobile": "13px", "desktop": "13px", "weight": 400, "lineHeight": 1.4, "tracking": "0", "font": "body" },
+      "overline": { "mobile": "12px", "desktop": "12px", "weight": 700, "lineHeight": 1.2, "tracking": "0.12em", "font": "display", "transform": "uppercase" },
+      "button": { "mobile": "15px", "desktop": "15px", "weight": 600, "lineHeight": 1.2, "tracking": "0", "font": "body" },
+      "badge": { "mobile": "12px", "desktop": "12px", "weight": 600, "lineHeight": 1.2, "tracking": "0.01em", "font": "body" }
+    }
+  },
+  "space": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "7": "32px", "8": "40px", "9": "48px", "10": "64px", "11": "80px", "12": "96px", "13": "128px" },
+  "radius": { "xs": "6px", "sm": "8px", "md": "12px", "lg": "16px", "xl": "24px", "pill": "999px" },
+  "layout": {
+    "containerLanding": "1240px",
+    "containerApp": "1200px",
+    "appContentMax": "1120px",
+    "sidebarWidth": "248px",
+    "topbarHeight": "64px",
+    "publicNavHeight": "72px",
+    "gutterDesktop": "24px",
+    "gutterMobile": "16px",
+    "gridColumns": 12,
+    "gridGapDesktop": "24px",
+    "gridGapMobile": "16px"
+  },
+  "border": { "hairline": "1px", "strong": "2px", "accent": "3px" },
+  "shadow": {
+    "card": "0 1px 2px rgba(2, 6, 23, 0.35)",
+    "raised": "0 8px 24px rgba(2, 6, 23, 0.35)",
+    "pop": "0 16px 48px rgba(2, 6, 23, 0.55)",
+    "focus": "0 0 0 2px #080B14, 0 0 0 4px #818CF8"
+  },
+  "motion": {
+    "duration": { "instant": "100ms", "fast": "150ms", "base": "200ms", "slow": "300ms", "slower": "450ms", "hero": "700ms", "blink": "140ms", "celebrate": "900ms" },
+    "easing": {
+      "out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "inOut": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "success": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    }
+  },
+  "breakpoint": { "xs": "0px", "sm": "576px", "md": "768px", "lg": "992px", "xl": "1200px", "xxl": "1400px" },
+  "zIndex": { "base": 0, "sticky": 100, "dropdown": 300, "backdrop": 400, "modal": 410, "toast": 500, "tooltip": 600 }
+}

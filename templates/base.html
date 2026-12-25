@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}CLARUS turns unclear project requests into clear requirements, briefs and deliverables checklists.{% endblock %}">
+  <title>{% block title %}CLARUS | Clarity Before Creativity{% endblock %}</title>
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/clarus-mark.svg' %}">
+
+  {# Inter and Manrope from Google Fonts. Fallback fonts are set in base.css. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  {# Bootstrap 5.3.9 is stored in static/vendor/ so the site also works offline. #}
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+
+  {# Page-specific styles go in this block. #}
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {# Default header. Pages can replace it with their own header block. #}
+  {% block header %}
+  <header class="site-header">
+    <div class="container clarus-container site-header__inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="CLARUS home">
+        <img src="{% static 'images/clarus-mark.svg' %}" alt="" width="32" height="32">
+        <span class="brand__name">CLARUS</span>
+      </a>
+      <span class="brand__tagline">Clarity Before Creativity.</span>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main id="main-content" class="site-main {% block main_class %}{% endblock %}">
+    {# Every child template fills this content block. #}
+    {% block content %}{% endblock %}
+  </main>
+
+  {# Default footer. Pages can replace it with their own footer block. #}
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="container clarus-container site-footer__inner">
+      <p class="mb-0">&copy; <span data-current-year>2026</span> CLARUS. Clarity Before Creativity.</p>
+      <p class="mb-0 clarus-caption">Phase 3 foundation</p>
+    </div>
+  </footer>
+  {% endblock %}
+
+  {# JavaScript at the end of the page so the HTML loads first. #}
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/animations.js' %}" defer></script>
+
+  {# Page-specific scripts go in this block. #}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

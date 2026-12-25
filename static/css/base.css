@@ -1,0 +1,329 @@
+/* ==========================================================================
+   CLARUS - base.css
+   Design tokens and global styles. Dark theme only (Phase 2 design system).
+   Load order: bootstrap.min.css -> base.css -> components.css -> animations.css
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Surfaces --- */
+  --clarus-surface-base: #080b14;
+  --clarus-surface-subtle: #0d1220;
+  --clarus-surface-card: #121a2a;
+  --clarus-surface-elevated: #182235;
+  --clarus-surface-sidebar: #0b101c;
+  --clarus-surface-inset: #0a0f1c;
+  --clarus-surface-overlay: rgba(2, 5, 12, 0.72);
+
+  /* --- Text --- */
+  --clarus-text-primary: #f8fafc;
+  --clarus-text-secondary: #94a3b8;
+  --clarus-text-muted: #7c8aa3;
+  --clarus-text-disabled: #5a6880;
+  --clarus-text-inverse: #080b14;
+
+  /* --- Borders --- */
+  --clarus-border-subtle: #263449;
+  --clarus-border-strong: #33455f;
+  --clarus-border-input: #64748b;
+  --clarus-border-focus: #818cf8;
+
+  /* --- Brand (indigo) --- */
+  --clarus-brand-300: #a5b4fc;
+  --clarus-brand-400: #818cf8;
+  --clarus-brand-500: #6366f1;
+  --clarus-brand-600: #4f46e5;
+  --clarus-brand-700: #4338ca;
+  --clarus-brand-800: #3730a3;
+  --clarus-brand-soft: #1a1f45;
+  --clarus-brand-soft-border: #2f3a7a;
+
+  /* --- Accents --- */
+  --clarus-violet-400: #a78bfa;
+  --clarus-violet-500: #8b5cf6;
+  --clarus-violet-soft: #251a47;
+  --clarus-cyan-400: #38bdf8;
+  --clarus-cyan-300: #7dd3fc;
+  --clarus-cyan-soft: #0c2536;
+
+  /* --- Danger actions --- */
+  --clarus-danger-fill: #b91c1c;
+  --clarus-danger-fill-hover: #991b1b;
+  --clarus-danger-text: #fca5a5;
+  --clarus-danger-border: #6b262b;
+  --clarus-danger-hover-bg: #2b1517;
+
+  /* --- Status colours (text/bg pairs checked in Phase 2) --- */
+  --clarus-status-confirmed-solid: #22c55e;
+  --clarus-status-confirmed-text: #4ade80;
+  --clarus-status-confirmed-bg: #0d2b1e;
+  --clarus-status-confirmed-border: #1e6b45;
+
+  --clarus-status-unclear-solid: #f59e0b;
+  --clarus-status-unclear-text: #fbbf24;
+  --clarus-status-unclear-bg: #2a1f0b;
+  --clarus-status-unclear-border: #6b4a12;
+
+  --clarus-status-missing-solid: #ef4444;
+  --clarus-status-missing-text: #fca5a5;
+  --clarus-status-missing-bg: #2b1517;
+  --clarus-status-missing-border: #6b262b;
+
+  --clarus-status-tbc-solid: #8b5cf6;
+  --clarus-status-tbc-text: #c4b5fd;
+  --clarus-status-tbc-bg: #211a3a;
+  --clarus-status-tbc-border: #443378;
+
+  --clarus-status-info-solid: #38bdf8;
+  --clarus-status-info-text: #7dd3fc;
+  --clarus-status-info-bg: #0c2536;
+  --clarus-status-info-border: #1e5573;
+
+  /* --- Priority colours --- */
+  --clarus-priority-high-text: #fca5a5;
+  --clarus-priority-high-bg: #2b1517;
+  --clarus-priority-high-border: #6b262b;
+  --clarus-priority-medium-text: #fbbf24;
+  --clarus-priority-medium-bg: #2a1f0b;
+  --clarus-priority-medium-border: #6b4a12;
+  --clarus-priority-low-text: #cbd5e1;
+  --clarus-priority-low-bg: #172033;
+  --clarus-priority-low-border: #33455f;
+
+  /* --- Typography --- */
+  --clarus-font-display: "Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
+  --clarus-font-body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --clarus-text-display-xl: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+  --clarus-text-display: clamp(2.25rem, 1.55rem + 2.8vw, 3.5rem);
+  --clarus-text-h1: clamp(1.875rem, 1.45rem + 1.6vw, 2.5rem);
+  --clarus-text-h2: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --clarus-text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --clarus-text-body-lg: 1.125rem;
+  --clarus-text-body: 1rem;
+  --clarus-text-body-sm: 0.875rem;
+  --clarus-text-caption: 0.8125rem;
+  --clarus-text-overline: 0.75rem;
+
+  /* --- Spacing (4px base) --- */
+  --clarus-space-1: 0.25rem;
+  --clarus-space-2: 0.5rem;
+  --clarus-space-3: 0.75rem;
+  --clarus-space-4: 1rem;
+  --clarus-space-5: 1.25rem;
+  --clarus-space-6: 1.5rem;
+  --clarus-space-7: 2rem;
+  --clarus-space-8: 2.5rem;
+  --clarus-space-9: 3rem;
+  --clarus-space-10: 4rem;
+  --clarus-space-11: 5rem;
+  --clarus-space-12: 6rem;
+  --clarus-space-13: 8rem;
+
+  /* --- Radius --- */
+  --clarus-radius-xs: 6px;
+  --clarus-radius-sm: 8px;
+  --clarus-radius-md: 12px;
+  --clarus-radius-lg: 16px;
+  --clarus-radius-xl: 24px;
+  --clarus-radius-pill: 999px;
+
+  /* --- Shadows --- */
+  --clarus-shadow-card: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --clarus-shadow-raised: 0 8px 24px rgba(2, 6, 23, 0.35);
+  --clarus-shadow-pop: 0 16px 48px rgba(2, 6, 23, 0.55);
+  --clarus-shadow-focus: 0 0 0 2px #080b14, 0 0 0 4px #818cf8;
+
+  /* --- Layout --- */
+  --clarus-container-landing: 1240px;
+  --clarus-container-app: 1200px;
+  --clarus-app-content-max: 1120px;
+  --clarus-sidebar-width: 248px;
+  --clarus-topbar-height: 64px;
+  --clarus-public-nav-height: 72px;
+  --clarus-gutter-desktop: 24px;
+  --clarus-gutter-mobile: 16px;
+
+  /* --- Motion --- */
+  --clarus-duration-instant: 100ms;
+  --clarus-duration-fast: 150ms;
+  --clarus-duration-base: 200ms;
+  --clarus-duration-slow: 300ms;
+  --clarus-duration-slower: 450ms;
+  --clarus-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --clarus-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --clarus-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Bootstrap 5 theme bridge --- */
+  --bs-body-bg: var(--clarus-surface-base);
+  --bs-body-color: var(--clarus-text-primary);
+  --bs-body-font-family: var(--clarus-font-body);
+  --bs-body-font-size: var(--clarus-text-body);
+  --bs-border-color: var(--clarus-border-subtle);
+  --bs-secondary-color: var(--clarus-text-secondary);
+  --bs-emphasis-color: var(--clarus-text-primary);
+  --bs-link-color: var(--clarus-brand-400);
+  --bs-link-hover-color: var(--clarus-brand-300);
+  --bs-focus-ring-color: rgba(129, 140, 248, 0.45);
+  --bs-border-radius: var(--clarus-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   Reset and base elements
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--clarus-surface-base);
+  color: var(--clarus-text-primary);
+  font-family: var(--clarus-font-body);
+  font-size: var(--clarus-text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--clarus-brand-600);
+  color: #ffffff;
+}
+
+a {
+  color: var(--clarus-brand-400);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--clarus-brand-300);
+}
+
+:focus-visible {
+  outline: 2px solid var(--clarus-border-focus);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4,
+.h1, .h2, .h3, .h4 {
+  font-family: var(--clarus-font-display);
+  color: var(--clarus-text-primary);
+  letter-spacing: -0.015em;
+}
+
+h1, .h1 {
+  font-size: var(--clarus-text-h1);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2, .h2 {
+  font-size: var(--clarus-text-h2);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3, .h3 {
+  font-size: var(--clarus-text-h3);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h4, .h4 {
+  font-family: var(--clarus-font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* --- Reusable text helpers --- */
+.clarus-display-xl {
+  font-family: var(--clarus-font-display);
+  font-size: var(--clarus-text-display-xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.clarus-display {
+  font-family: var(--clarus-font-display);
+  font-size: var(--clarus-text-display);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.clarus-lead {
+  font-size: var(--clarus-text-body-lg);
+  line-height: 1.6;
+  color: var(--clarus-text-secondary);
+}
+
+.clarus-overline {
+  margin-bottom: 0.75rem;
+  font-family: var(--clarus-font-display);
+  font-size: var(--clarus-text-overline);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clarus-brand-300);
+}
+
+.clarus-muted {
+  color: var(--clarus-text-secondary);
+}
+
+.clarus-caption {
+  font-size: var(--clarus-text-caption);
+  line-height: 1.4;
+  color: var(--clarus-text-muted);
+}
+
+/* Skip link: hidden until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--clarus-radius-sm);
+  background-color: var(--clarus-brand-600);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #ffffff;
+}

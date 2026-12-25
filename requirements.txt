@@ -1,0 +1,6 @@
+# CLARUS - Python dependencies (Phase 3 foundation)
+# Install into the active virtual environment: pip install -r requirements.txt
+# Later phases add: spaCy, Pydantic, Google Gemini SDK, ReportLab.
+
+Django==6.1.4
+python-dotenv==1.2.4

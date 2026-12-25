@@ -1,0 +1,70 @@
+/* ==========================================================================
+   CLARUS - animations.css
+   Small, reusable motion helpers. The mascot and hero animation arrive in
+   later UI phases. All motion respects prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes clarus-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes clarus-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Scroll reveal: animations.js adds .has-reveal to <html>, then .is-visible
+   to each [data-reveal] element when it enters the viewport.
+   Without JavaScript, the content stays visible. */
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.has-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--clarus-duration-slower) var(--clarus-ease-out),
+    transform var(--clarus-duration-slower) var(--clarus-ease-out);
+}
+
+/* Opt-in helpers for later UI phases. */
+.clarus-animate-fade-up {
+  animation: clarus-fade-up var(--clarus-duration-slow) var(--clarus-ease-out) both;
+}
+
+.clarus-float {
+  animation: clarus-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

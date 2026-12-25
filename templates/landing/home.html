@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}CLARUS | Foundation Check{% endblock %}
+
+{% block content %}
+<section class="container clarus-container py-4 py-lg-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <p class="clarus-overline">Phase 3 | Foundation check</p>
+      <h1 class="clarus-display mb-3">CLARUS is ready for build.</h1>
+      <p class="clarus-lead mb-4">Clarity Before Creativity.</p>
+      <p class="clarus-muted">
+        This temporary page checks the project foundation only: URL routing, templates,
+        static files, Bootstrap 5 and environment settings. Real pages arrive in later phases.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mb-4" aria-label="Status badge examples">
+        <span class="badge badge-status badge-confirmed">Confirmed</span>
+        <span class="badge badge-status badge-unclear">Unclear</span>
+        <span class="badge badge-status badge-missing">Missing</span>
+        <span class="badge badge-status badge-tbc">To be confirmed</span>
+      </div>
+
+      <div class="card card-clarus" data-reveal>
+        <div class="card-body">
+          <h2 class="h4 mb-3">Foundation checks</h2>
+          <ul class="mb-0">
+            <li>Django project configuration loaded</li>
+            <li>Templates and static files served</li>
+            <li>Bootstrap 5.3.9 loaded from local static files</li>
+            <li>Design tokens available from base.css</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="clarus-caption mt-4 mb-0">
+        This page is a temporary check and will be replaced by the real landing page.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

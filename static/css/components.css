@@ -1,0 +1,201 @@
+/* ==========================================================================
+   CLARUS - components.css
+   Reusable foundation components: Bootstrap 5 overrides + small CLARUS parts.
+   Page-specific styles belong in each page's template, not in this file.
+   ========================================================================== */
+
+/* --- Layout helpers --- */
+.clarus-container {
+  width: 100%;
+  max-width: var(--clarus-container-landing);
+  margin-inline: auto;
+  padding-inline: var(--clarus-gutter-mobile);
+}
+
+@media (min-width: 768px) {
+  .clarus-container {
+    padding-inline: var(--clarus-gutter-desktop);
+  }
+}
+
+/* --- Public header and footer foundation --- */
+/* The real landing navigation arrives in Phase 4. */
+.site-header {
+  background-color: var(--clarus-surface-subtle);
+  border-bottom: 1px solid var(--clarus-border-subtle);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--clarus-space-4);
+  min-height: var(--clarus-topbar-height);
+  padding-block: var(--clarus-space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--clarus-text-primary);
+  font-family: var(--clarus-font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--clarus-text-primary);
+}
+
+.brand img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.brand__tagline {
+  color: var(--clarus-text-secondary);
+  font-size: var(--clarus-text-body-sm);
+}
+
+@media (max-width: 575.98px) {
+  .brand__tagline {
+    display: none;
+  }
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding-block: var(--clarus-space-5);
+  border-top: 1px solid var(--clarus-border-subtle);
+  background-color: var(--clarus-surface-subtle);
+  color: var(--clarus-text-secondary);
+  font-size: var(--clarus-text-body-sm);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--clarus-space-2);
+}
+
+/* --- Buttons --- */
+.btn {
+  font-weight: 600;
+}
+
+/* White text on #4f46e5 has 6.29:1 contrast (Phase 2 check). */
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--clarus-brand-600);
+  --bs-btn-border-color: var(--clarus-brand-600);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--clarus-brand-700);
+  --bs-btn-hover-border-color: var(--clarus-brand-700);
+  --bs-btn-focus-shadow-rgb: 129, 140, 248;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--clarus-brand-700);
+  --bs-btn-active-border-color: var(--clarus-brand-700);
+  --bs-btn-disabled-color: var(--clarus-text-disabled);
+  --bs-btn-disabled-bg: var(--clarus-brand-800);
+  --bs-btn-disabled-border-color: var(--clarus-brand-800);
+}
+
+/* --- Cards --- */
+.card-clarus {
+  --bs-card-bg: var(--clarus-surface-card);
+  --bs-card-border-color: var(--clarus-border-subtle);
+  --bs-card-border-radius: var(--clarus-radius-lg);
+  --bs-card-color: var(--clarus-text-primary);
+  box-shadow: var(--clarus-shadow-card);
+}
+
+.card-clarus .card-body {
+  padding: var(--clarus-space-6);
+}
+
+/* --- Status badges --- */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--clarus-radius-pill);
+  font-family: var(--clarus-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge-confirmed {
+  color: var(--clarus-status-confirmed-text);
+  background-color: var(--clarus-status-confirmed-bg);
+  border-color: var(--clarus-status-confirmed-border);
+}
+
+.badge-unclear {
+  color: var(--clarus-status-unclear-text);
+  background-color: var(--clarus-status-unclear-bg);
+  border-color: var(--clarus-status-unclear-border);
+}
+
+.badge-missing {
+  color: var(--clarus-status-missing-text);
+  background-color: var(--clarus-status-missing-bg);
+  border-color: var(--clarus-status-missing-border);
+}
+
+.badge-tbc {
+  color: var(--clarus-status-tbc-text);
+  background-color: var(--clarus-status-tbc-bg);
+  border-color: var(--clarus-status-tbc-border);
+}
+
+.badge-info {
+  color: var(--clarus-status-info-text);
+  background-color: var(--clarus-status-info-bg);
+  border-color: var(--clarus-status-info-border);
+}
+
+/* --- Form controls (dark theme) --- */
+.form-label {
+  margin-bottom: 0.375rem;
+  color: var(--clarus-text-primary);
+  font-size: var(--clarus-text-body-sm);
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--clarus-surface-inset);
+  border-color: var(--clarus-border-input);
+  border-radius: var(--clarus-radius-sm);
+  color: var(--clarus-text-primary);
+}
+
+.form-control::placeholder {
+  color: var(--clarus-text-muted);
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--clarus-surface-inset);
+  border-color: var(--clarus-border-focus);
+  color: var(--clarus-text-primary);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+}
+
+.form-text {
+  color: var(--clarus-text-secondary);
+}
