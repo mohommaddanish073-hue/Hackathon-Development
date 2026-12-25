@@ -1,0 +1,73 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block dashboard_title %}Edit Project{% endblock %}
+
+{% block dashboard_content %}
+<section class="dash-welcome">
+  <div>
+    <p class="dash-welcome__eyebrow"><i class="bi bi-pencil-square" aria-hidden="true"></i> Project Management</p>
+    <h1 class="dash-welcome__title">Edit Project</h1>
+    <p class="dash-welcome__subtitle">Update project details. The original client message is preserved.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'projects:detail' project.pk %}">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Project
+  </a>
+</section>
+
+<div class="dash-content-grid mb-0">
+  <section class="dash-card">
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="auth-field">
+        <label class="auth-label" for="id_project_name">Project Name <span class="text-danger">*</span></label>
+        <input type="text" name="project_name" id="id_project_name" class="auth-input" maxlength="150" value="{{ project.project_name }}" required>
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="id_description">Description</label>
+        <textarea name="description" id="id_description" class="auth-input" rows="4">{{ project.description }}</textarea>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="auth-label" for="id_project_category">Category</label>
+          <select name="project_category" id="id_project_category" class="auth-input">
+            <option value="">Select a category (optional)</option>
+            {% for value, label in categories %}
+              <option value="{{ value }}" {% if project.project_category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="auth-label" for="id_status">Status</label>
+          <select name="status" id="id_status" class="auth-input">
+            {% for value, label in statuses %}
+              <option value="{{ value }}" {% if project.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="submit" class="btn btn-primary" data-loading-text="Saving...">Save Changes</button>
+        <a class="btn btn-outline-secondary" href="{% url 'projects:detail' project.pk %}">Cancel</a>
+      </div>
+    </form>
+  </section>
+
+  <aside class="dash-card">
+    <div class="dash-card__head">
+      <h2 class="dash-card__title">Original Client Message</h2>
+      <span class="dash-phase-note">Read-only</span>
+    </div>
+    {% if project.client_request %}
+      <div class="p-3 rounded-3 small" style="background: var(--clarus-surface-inset); border: 1px solid var(--clarus-border-subtle); white-space: pre-wrap; word-break: break-word; color: var(--clarus-text-primary);">
+        {{ project.client_request.original_text }}
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">No client request attached.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

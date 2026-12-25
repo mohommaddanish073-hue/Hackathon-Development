@@ -8,10 +8,13 @@ display 0 with helpful empty states.
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db.models import Q
 from django.shortcuts import redirect, render
 
 from accounts.forms import ProfileUpdateForm
 from accounts.models import UserProfile
+from projects.models import Project
 
 
 def _get_or_create_profile(user) -> UserProfile:
@@ -76,14 +79,21 @@ def _base_dashboard_context(request, active_nav: str, page_title: str) -> dict:
     else:
         first_name = display_name
 
-    # Real statistics derived from existing models.
-    # Project and Analysis models are introduced in later phases, so counts
-    # are genuinely 0 right now (never hardcoded sample data).
+    user_projects = Project.objects.filter(user=request.user)
     stats = {
-        "total_projects": 0,
-        "total_analyses": 0,
-        "completed_projects": 0,
-        "attention_projects": 0,
+        "total_projects": user_projects.count(),
+        "total_analyses": user_projects.filter(
+            status__in=[
+                Project.Status.EXTRACTION_COMPLETED,
+                Project.Status.AMBIGUITY_COMPLETED,
+            ]
+        ).count(),
+        "completed_projects": user_projects.filter(
+            status=Project.Status.AMBIGUITY_COMPLETED
+        ).count(),
+        "attention_projects": user_projects.filter(
+            status__in=[Project.Status.DRAFT, Project.Status.FAILED]
+        ).count(),
     }
 
     return {
@@ -93,7 +103,7 @@ def _base_dashboard_context(request, active_nav: str, page_title: str) -> dict:
         "user_initials": _get_initials(display_name),
         "role_content": _build_role_content(profile.role),
         "stats": stats,
-        "recent_projects": [],
+        "recent_projects": user_projects[:5],
         "recent_activities": [],
         "active_nav": active_nav,
         "page_title": page_title,
@@ -109,8 +119,44 @@ def dashboard_home(request):
 
 @login_required
 def projects_view(request):
-    """My Projects listing page (empty state until project models arrive)."""
+    """My Projects listing page backed by the logged-in user's saved projects."""
     context = _base_dashboard_context(request, active_nav="projects", page_title="My Projects")
+
+    qs = Project.objects.filter(user=request.user)
+    q = (request.GET.get("q") or "").strip()
+    if q:
+        qs = qs.filter(Q(project_name__icontains=q) | Q(description__icontains=q))
+    status = (request.GET.get("status") or "").strip()
+    if status:
+        qs = qs.filter(status=status)
+    sort = request.GET.get("sort", "updated")
+    order = request.GET.get("order", "desc")
+    sort_map = {
+        "name": "project_name",
+        "created": "created_at",
+        "updated": "updated_at",
+        "status": "status",
+    }
+    sort_field = sort_map.get(sort, "updated_at")
+    if order == "asc":
+        qs = qs.order_by(sort_field)
+    else:
+        qs = qs.order_by(f"-{sort_field}")
+
+    paginator = Paginator(qs, 10)
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+
+    context.update({
+        "projects": page_obj.object_list,
+        "page_obj": page_obj,
+        "paginator": paginator,
+        "q": q,
+        "status_filter": status,
+        "sort": sort,
+        "order": order,
+        "status_choices": Project.Status.choices,
+    })
     return render(request, "dashboard/projects.html", context)
 
 

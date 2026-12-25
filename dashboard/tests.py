@@ -92,7 +92,7 @@ class DashboardPhase6Tests(TestCase):
             self.assertEqual(resp.status_code, 200, f"Failed rendering {url}")
 
         self.assertContains(self.client.get(self.projects_url), "No projects to show yet")
-        self.assertContains(self.client.get(self.analysis_url), "coming soon")
+        self.assertContains(self.client.get(self.analysis_url), "How analysis works")
         self.assertContains(self.client.get(self.questions_url), "No clarification questions yet")
         self.assertContains(self.client.get(self.settings_url), "Reset Password")
 

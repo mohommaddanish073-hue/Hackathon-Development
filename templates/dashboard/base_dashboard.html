@@ -52,7 +52,6 @@
             <a class="dash-nav-link{% if active_nav == 'analysis' %} is-active{% endif %}" href="{% url 'dashboard:analysis' %}"{% if active_nav == 'analysis' %} aria-current="page"{% endif %}>
               <i class="bi bi-stars" aria-hidden="true"></i>
               <span>Requirement Analysis</span>
-              <span class="dash-nav-pill">Soon</span>
             </a>
           </li>
           <li>
@@ -196,5 +195,6 @@
 
 {% block extra_js %}
 <script src="{% static 'js/dashboard.js' %}" defer></script>
+<script src="{% static 'js/copy.js' %}" defer></script>
 {% block dashboard_js %}{% endblock %}
 {% endblock %}

@@ -13,7 +13,7 @@
     <h1 id="welcome-heading" class="dash-welcome__title">Welcome back, {{ first_name }}!</h1>
     <p class="dash-welcome__subtitle">{{ role_content.subtitle }}</p>
   </div>
-  <a class="btn btn-primary" href="{% url 'dashboard:analysis' %}">
+  <a class="btn btn-primary" href="{% url 'projects:create' %}">
     <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ role_content.cta_button }}
   </a>
 </section>
@@ -71,7 +71,7 @@
     <h2 id="primary-cta-heading" class="dash-cta-card__title">{{ role_content.cta_heading }}</h2>
     <p class="dash-cta-card__text">{{ role_content.cta_text }}</p>
   </div>
-  <a class="btn btn-primary btn-lg" href="{% url 'dashboard:analysis' %}">
+  <a class="btn btn-primary btn-lg" href="{% url 'projects:create' %}">
     <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ role_content.cta_button }}
   </a>
 </section>
@@ -93,14 +93,28 @@
               <th>Project Name</th>
               <th>Status</th>
               <th>Updated</th>
+              <th class="text-end">Action</th>
             </tr>
           </thead>
           <tbody>
             {% for project in recent_projects %}
               <tr>
-                <td>{{ project.title }}</td>
-                <td>{{ project.status }}</td>
-                <td>{{ project.updated_at|date:"d M Y" }}</td>
+                <td class="fw-semibold">{{ project.project_name }}</td>
+                <td>
+                  {% if project.status == "ambiguity_completed" %}
+                    <span class="badge" style="background: var(--clarus-status-confirmed-bg); color: var(--clarus-status-confirmed-text); border: 1px solid var(--clarus-status-confirmed-border);">{{ project.get_status_display }}</span>
+                  {% elif project.status == "failed" %}
+                    <span class="badge" style="background: var(--clarus-status-missing-bg); color: var(--clarus-status-missing-text); border: 1px solid var(--clarus-status-missing-border);">{{ project.get_status_display }}</span>
+                  {% elif project.status == "processing" or project.status == "processed" or project.status == "extraction_completed" %}
+                    <span class="badge bg-warning text-dark">{{ project.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge bg-secondary">{{ project.get_status_display }}</span>
+                  {% endif %}
+                </td>
+                <td class="text-secondary">{{ project.updated_at|date:"d M Y" }}</td>
+                <td class="text-end">
+                  <a class="btn btn-outline-secondary btn-sm" href="{% url 'projects:detail' project.pk %}">View</a>
+                </td>
               </tr>
             {% endfor %}
           </tbody>
@@ -115,7 +129,7 @@
         <p class="dash-empty__text">
           Your projects will appear here once you start analysing a project request.
         </p>
-        <a class="btn btn-primary btn-sm" href="{% url 'dashboard:analysis' %}">
+        <a class="btn btn-primary btn-sm" href="{% url 'projects:create' %}">
           Start Your First Analysis
         </a>
       </div>

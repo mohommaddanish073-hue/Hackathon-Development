@@ -1,11 +1,18 @@
 """URL routes for the projects app.
 
-Routes are added in later phases (project creation, details, analysis,
-questions, brief, checklist). Included by config/urls.py at /projects/.
+Included by config/urls.py at /projects/.
 """
 
-from django.urls import path  # noqa: F401  (used when routes are added)
+from django.urls import path
+
+from . import views
 
 app_name = "projects"
 
-urlpatterns = []
+urlpatterns = [
+    path("new/", views.create_request_view, name="create"),
+    path("<int:pk>/", views.project_detail_view, name="detail"),
+    path("<int:pk>/edit/", views.project_edit_view, name="edit"),
+    path("<int:pk>/delete/", views.project_delete_view, name="delete"),
+    path("<int:pk>/archive/", views.project_archive_toggle_view, name="archive"),
+]

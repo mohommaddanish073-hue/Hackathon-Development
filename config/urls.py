@@ -25,6 +25,7 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("projects/", include("projects.urls")),
     path("dashboard/", include("dashboard.urls")),
+    path("analyzer/", include("analyzer.urls")),
 ]
 
 # During development only, let Django serve uploaded media files.
