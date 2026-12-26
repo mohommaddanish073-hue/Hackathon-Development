@@ -94,7 +94,7 @@ CSRF_COOKIE_SAMESITE = "Lax"
 
 # Gemini (server side only).
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip() or "gemini-2.5-flash"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
 GEMINI_TIMEOUT_MS = 30000
 BRIEFREADY_DEMO_MODE = _env_bool("BRIEFREADY_DEMO_MODE", "False")
 

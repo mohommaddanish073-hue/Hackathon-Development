@@ -71,7 +71,7 @@ Open http://127.0.0.1:8000/.
 | `DJANGO_DEBUG` | `True` | Set `False` in production (secure cookies, HTTPS redirect, HSTS turn on). |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma separated. Add your Render host. |
 | `GEMINI_API_KEY` | empty | Key for live analysis. Server-side only. |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Any Gemini model that supports JSON output. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model that supports JSON output. Older names can stop working for new keys (see below). |
 | `BRIEFREADY_DEMO_MODE` | `False` (`.env.example`) | `True` analyses only the Section 9 sample without a key. |
 
 Optional: `DJANGO_CSRF_TRUSTED_ORIGINS` (comma separated, for HTTPS hosts).
@@ -80,14 +80,16 @@ Optional: `DJANGO_CSRF_TRUSTED_ORIGINS` (comma separated, for HTTPS hosts).
 
 There are two ways to run BriefReady:
 
-1. **Demo mode** (`BRIEFREADY_DEMO_MODE=True`, no key needed). The app shows the sample analysis for the Section 9 request only. Any other text shows "Live analysis is not set up. Demo mode only analyses the example request. Add a GEMINI_API_KEY to analyse your own text." The local `.env` in this folder sets `BRIEFREADY_DEMO_MODE=True` so the site works out of the box.
-2. **Live analysis** (`BRIEFREADY_DEMO_MODE=False` and `GEMINI_API_KEY` set). Every request goes to Gemini. The model name comes from `GEMINI_MODEL`. Get a key from Google AI Studio (https://aistudio.google.com/apikey), put it in `.env` as `GEMINI_API_KEY=...`, set `BRIEFREADY_DEMO_MODE=False`, and restart the server. The request is sent to Gemini with `response_mime_type=application/json` and a Pydantic response schema; if the model rejects the schema object (HTTP 400), the client retries once as plain JSON. Timeouts (30 s), server errors and invalid JSON get one retry; rate limits and blocked replies get their own messages. Pydantic always validates the reply before anything is saved.
+1. **Demo mode** (`BRIEFREADY_DEMO_MODE=True`, no key needed). The app shows the sample analysis for the Section 9 request only. Any other text shows "Live analysis is not set up. Demo mode only analyses the example request. Add a GEMINI_API_KEY to analyse your own text." `.env.example` keeps `False` for live analysis; set `True` only if you want to run without a key.
+2. **Live analysis** (`BRIEFREADY_DEMO_MODE=False` and `GEMINI_API_KEY` set). Every request goes to Gemini. The model name comes from `GEMINI_MODEL`. Get a key from Google AI Studio (https://aistudio.google.com/apikey), put it in `.env` as `GEMINI_API_KEY=...`, set `BRIEFREADY_DEMO_MODE=False`, and restart the server. The request uses `response_mime_type=application/json` and a plain Pydantic response schema with every field required (`GeminiReply` in `briefs/schemas.py`); the API rejects schemas with many optional fields (HTTP 400 "too many states for serving"). If the model still rejects the schema, the client retries once as plain JSON with the key names written in the prompt. A reply with wrong keys or no points counts as invalid and is retried. Timeouts (30 s), server errors and invalid JSON get one retry; rate limits and blocked replies get their own messages. Pydantic always validates the reply before anything is saved. A 404 (model not offered to this key) shows "Live analysis is not available right now. Try again later."
+
+**Model names change.** On 26 Dec 2026 a new key got `404 NOT_FOUND` for `gemini-2.5-flash` ("no longer available to new users; use models/gemini-3.5-flash-lite"). The default is now `gemini-3.5-flash-lite`. If the model is retired later, put another Gemini model name in `GEMINI_MODEL`.
 
 If `BRIEFREADY_DEMO_MODE=False` and the key is empty, the New Brief screen shows "Live analysis is not set up." and the incomplete panel; nothing is saved.
 
 ### Try the sample
 
-Click **New Brief → Try an example → Analyze Request** (or browse http://127.0.0.1:8000/briefs/new/ and paste the sample). You get 11 points, 5 confirmed and 1 unclear, 50% Fair, and 6 questions. Record "1 February" as the client's answer for Deadline to see the score move to 59%.
+In demo mode: click **New Brief → Try an example → Analyze Request** (or browse http://127.0.0.1:8000/briefs/new/ and paste the sample). You get 11 points, 5 confirmed and 1 unclear, 50% Fair, and 6 questions. Record "1 February" as the client's answer for Deadline to see the score move to 59%. In live mode the same text goes to Gemini, so the points come from the model.
 
 ## Tests
 
@@ -95,7 +97,7 @@ Click **New Brief → Try an example → Analyze Request** (or browse http://127
 .venv/Scripts/python manage.py test briefs
 ```
 
-35 tests pass. Gemini is mocked. They cover:
+39 tests pass. Gemini is mocked. They cover:
 
 1. The sample gives the Section 9 statuses and 50% Fair (score 5.5 of 11).
 2. An invented quote never becomes Confirmed.
@@ -140,7 +142,7 @@ Set these environment variables in Render: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=Fa
 
 ## Known limitations
 
-- **Live Gemini was not run against the real API**: no `GEMINI_API_KEY` was available in this environment. The request shape, error mapping, retry logic, Pydantic validation and failure screens are tested with a mocked client; demo mode is tested end to end. Add a key and run one real request to confirm the installed `google-genai` version accepts the configured model.
+- **Live Gemini:** verified once against the real API on 26 Dec 2026 with `gemini-3.5-flash-lite` and a real key: the request returned verified quotes, statuses and priorities. The model name must be one Google still offers to the key (`GEMINI_MODEL`). Gemini's structured output limit means the full app schema with optional fields is rejected; the smaller `GeminiReply` wire schema is used instead. The plain-JSON fallback path was not seen in use after that fix.
 - Browser check: the running app was checked in Chromium at 1440px and 360px for the landing page, New Brief, Review (point details, quote highlight, score 50% → 59%), Clarification (answer saved, next step), Editor (add item, unsaved marker, Save Brief, Export PDF request returns 200), My Briefs (Rename dialog works) and the mobile menu (opens, closes with Escape). No sideways scrolling at 360px. A full keyboard-only run through every screen, and a visual check of every screen at every width, was not done.
 - SQLite is used as specified; on temporary hosting the data can be lost on restart.
 - The PDF logo is a simple vector drawing of the brand mark, not the exact logo bitmap.

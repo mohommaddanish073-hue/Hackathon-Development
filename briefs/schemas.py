@@ -63,3 +63,35 @@ class AnalysisReply(BaseModel):
     @classmethod
     def _strip_overview(cls, value: str) -> str:
         return (value or "").strip()
+
+
+# --- Gemini wire schema -------------------------------------------------------
+# Every field is required (no defaults) and nullable where needed. Gemini rejects
+# response schemas that have many optional fields ("too many states for serving"),
+# and without a schema the model invents its own key names (for example "quote"
+# or "analysis"). The reply is parsed with these models, then checked again with
+# AnalysisReply, which adds the limits and defaults used by the rest of the app.
+
+
+class GeminiChoice(BaseModel):
+    label: str
+    description: str
+    effect: str
+
+
+class GeminiPoint(BaseModel):
+    category: str
+    value: Optional[str]
+    status: Literal["confirmed", "unclear", "missing"]
+    source_quote: Optional[str]
+    reason: str
+    question: Optional[str]
+    priority: int
+    choices: List[GeminiChoice]
+
+
+class GeminiReply(BaseModel):
+    project_title: str
+    project_type: str
+    overview: str
+    points: List[GeminiPoint]

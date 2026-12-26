@@ -738,3 +738,85 @@ class ScoringTests(SimpleTestCase):
         self.assertIsNone(result["percent"])
         self.assertEqual(result["band"], "Not rated")
         self.assertEqual(scoring.compute_score([])["band"], "Not rated")
+
+
+class _FakeResponse:
+    def __init__(self, text=""):
+        self.text = text
+        self.prompt_feedback = None
+        self.candidates = []
+
+
+class _FakeApiError(Exception):
+    def __init__(self, code, message="api error"):
+        super().__init__(message)
+        self.code = code
+        self.status = "ERROR"
+
+
+def wire_point(**extra):
+    point = {
+        "category": "Logo",
+        "value": "Logo",
+        "status": "confirmed",
+        "source_quote": "logo",
+        "reason": "The client asked for a logo.",
+        "question": None,
+        "priority": 1,
+        "choices": [],
+    }
+    point.update(extra)
+    return point
+
+
+def wire_reply(points):
+    return json.dumps(
+        {
+            "project_title": "Logo Project",
+            "project_type": "Logo",
+            "overview": "A logo project for a bakery.",
+            "points": points,
+        }
+    )
+
+
+@override_settings(BRIEFREADY_DEMO_MODE=False, GEMINI_API_KEY="test-key")
+class GeminiClientTests(SimpleTestCase):
+    def test_invented_key_names_and_missing_keys_are_rejected(self):
+        # What the model sent when no schema was used: "quote" instead of "source_quote".
+        bad = json.dumps({"project_title": "X", "project_type": "Logo", "overview": "Y", "points": [{k: v for k, v in wire_point().items() if k != "source_quote"}]})
+        with self.assertRaises(Exception):
+            gemini._parse_reply(bad)
+        with self.assertRaises(Exception):
+            gemini._parse_reply(json.dumps({"analysis": [wire_point()]}))
+        reply = gemini._parse_reply(wire_reply([wire_point()]))
+        self.assertEqual(reply.points[0].source_quote, "logo")
+
+    def test_plain_json_fallback_after_schema_rejection(self):
+        calls = []
+
+        def fake_call(client, model, prompt, use_schema):
+            calls.append(use_schema)
+            if use_schema:
+                raise _FakeApiError(400, "INVALID_ARGUMENT schema too many states")
+            return _FakeResponse(wire_reply([wire_point()]))
+
+        with patch("briefs.services.gemini._load_client"), patch("briefs.services.gemini._call", side_effect=fake_call):
+            reply = gemini.request_analysis("I need a logo for my bakery.", "Logo", {})
+        self.assertEqual(calls, [True, False])
+        self.assertEqual(len(reply.points), 1)
+
+    def test_empty_points_are_retried(self):
+        responses = [_FakeResponse(wire_reply([])), _FakeResponse(wire_reply([wire_point()]))]
+        with patch("briefs.services.gemini._load_client"), patch(
+            "briefs.services.gemini._call", side_effect=responses
+        ):
+            reply = gemini.request_analysis("I need a logo for my bakery.", "Logo", {})
+        self.assertEqual(len(reply.points), 1)
+
+    def test_unknown_model_is_not_reported_as_blocked(self):
+        with patch("briefs.services.gemini._load_client"), patch(
+            "briefs.services.gemini._call", side_effect=_FakeApiError(404, "NOT_FOUND model")
+        ):
+            with self.assertRaises(gemini.ModelUnavailableError):
+                gemini.request_analysis("I need a logo for my bakery.", "Logo", {})

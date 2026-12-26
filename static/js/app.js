@@ -1092,6 +1092,100 @@
     };
   }
 
+  // ---------- Dashboard hero ----------
+  function initDashboardHero() {
+    var card = document.querySelector('.hero-card');
+    if (!card || prefersReducedMotion()) return;
+    var santa = card.querySelector('[data-hero-santa]');
+    var santaSvg = santa ? santa.querySelector('svg') : null;
+    var canvas = card.querySelector('.hero-snow');
+    var pupils = santa ? $all('.santa-pupil', santa) : [];
+    var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    var flakes = [];
+    var cw = 0, ch = 0, dpr = 1;
+    var pointer = null;
+    var last = 0;
+
+    function makeFlake(fromTop) {
+      return {
+        x: Math.random() * cw,
+        y: fromTop ? Math.random() * ch : -6 - Math.random() * 14,
+        r: 0.7 + Math.random() * 1.4,
+        vy: 9 + Math.random() * 18,
+        sway: 5 + Math.random() * 9,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.22 + Math.random() * 0.42
+      };
+    }
+
+    function sizeSnow() {
+      var rect = card.getBoundingClientRect();
+      cw = Math.max(1, Math.round(rect.width));
+      ch = Math.max(1, Math.round(rect.height));
+      if (ctx) {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        var count = Math.max(12, Math.min(30, Math.round(cw / 48)));
+        if (!flakes.length) {
+          for (var i = 0; i < count; i++) flakes.push(makeFlake(true));
+        }
+      }
+      flakes.forEach(function (f) { if (f.x > cw) f.x = Math.random() * cw; });
+    }
+
+    document.addEventListener('pointermove', function (event) {
+      pointer = { x: event.clientX, y: event.clientY };
+    });
+    document.addEventListener('mouseleave', function () { pointer = null; });
+    window.addEventListener('blur', function () { pointer = null; });
+
+    sizeSnow();
+    window.addEventListener('resize', sizeSnow);
+
+    function tick(now) {
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.fillStyle = '#FFFFFF';
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.vy * dt;
+          f.phase += dt;
+          if (f.y - f.r > ch) {
+            var next = makeFlake(false);
+            next.x = Math.random() * cw;
+            flakes[i] = next;
+            f = next;
+          }
+          ctx.globalAlpha = f.alpha;
+          ctx.beginPath();
+          ctx.arc(f.x + Math.sin(f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (pupils.length && santaSvg) {
+        var ox = 0, oy = 0;
+        if (pointer) {
+          var rect = santaSvg.getBoundingClientRect();
+          var dx = pointer.x - (rect.left + rect.width * 0.5);
+          var dy = pointer.y - (rect.top + rect.height * (43 / 112));
+          var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          var offset = Math.min(2.8, dist / 24);
+          ox = (dx / dist) * offset;
+          oy = (dy / dist) * offset;
+        }
+        var tf = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px)';
+        for (var p = 0; p < pupils.length; p++) pupils[p].style.transform = tf;
+      }
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+
   // ---------- Global listeners ----------
   document.addEventListener('click', function (event) {
     var el = event.target.closest('[data-action]');
@@ -1127,6 +1221,7 @@
     if (page === 'clarify') initClarify();
     if (page === 'new-brief') initNewBrief();
     if (page === 'my-briefs') initMyBriefs();
+    if (page === 'dashboard') initDashboardHero();
     consumeFlash();
   });
 })();

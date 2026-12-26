@@ -4,7 +4,7 @@ import logging
 
 from django.conf import settings
 
-from briefs.schemas import AnalysisReply
+from briefs.schemas import AnalysisReply, GeminiReply
 
 logger = logging.getLogger("briefs")
 
@@ -54,6 +54,11 @@ class MissingKeyError(AnalysisError):
     user_message = "Live analysis is not set up."
 
 
+class ModelUnavailableError(AnalysisError):
+    code = "unavailable"
+    user_message = "Live analysis is not available right now. Try again later."
+
+
 class TimeoutAnalysisError(AnalysisError):
     code = "timeout"
     user_message = "Analysis took too long. Your text is kept. Try again."
@@ -96,7 +101,10 @@ def build_prompt(request_text: str, requested_type: str, findings: dict) -> str:
         f"Project type: {type_line}\n"
         f"Rule findings. Vague words: {vague}. Dates: {dates}. Amounts: {amounts}.\n\n"
         "The overview may restate confirmed points only. Put the full project name in "
-        "project_title (for example \"Clothing Store Website\"). Return JSON only."
+        "project_title (for example \"Clothing Store Website\").\n\n"
+        "JSON keys: project_title, project_type, overview, points. Each point has: category, "
+        "value, status, source_quote, reason, question, priority, choices (list of label, "
+        "description, effect). Use null when a value does not apply. Return JSON only."
     )
 
 
@@ -105,6 +113,8 @@ def _classify(exc: Exception) -> str:
     text = f"{type(exc).__name__} {getattr(exc, 'status', '')} {exc}".lower()
     if code == 429 or "resource_exhausted" in text or "rate limit" in text or "quota" in text:
         return "rate_limit"
+    if code == 404 or "not_found" in text or "no longer available" in text:
+        return "model"
     if "timeout" in text or "timed out" in text:
         return "timeout"
     if isinstance(code, int) and 400 <= code < 500:
@@ -157,8 +167,17 @@ def _call(client, model: str, prompt: str, use_schema: bool):
         temperature=0.2,
     )
     if use_schema:
-        config.response_schema = AnalysisReply
+        config.response_schema = GeminiReply
     return client.models.generate_content(model=model, contents=prompt, config=config)
+
+
+def _parse_reply(text: str) -> AnalysisReply:
+    """Check the wire shape (all keys, no invented names), then the app limits."""
+    data = json.loads(text)
+    if not isinstance(data, dict):
+        raise ValueError("reply is not an object")
+    wire = GeminiReply.model_validate(data)
+    return AnalysisReply.model_validate(wire.model_dump())
 
 
 def request_analysis(request_text: str, requested_type: str, findings: dict) -> AnalysisReply:
@@ -178,6 +197,8 @@ def request_analysis(request_text: str, requested_type: str, findings: dict) -> 
             response = _call(client, model, prompt, use_schema)
         except Exception as exc:  # noqa: BLE001 - classify every SDK failure
             kind = _classify(exc)
+            if kind == "model":
+                raise ModelUnavailableError() from exc
             if kind == "rate_limit":
                 raise RateLimitError() from exc
             if kind == "bad_request" and use_schema:
@@ -199,12 +220,16 @@ def request_analysis(request_text: str, requested_type: str, findings: dict) -> 
             last_kind = "blocked"
             continue
         try:
-            data = json.loads(text)
-            return AnalysisReply.model_validate(data)
+            reply = _parse_reply(text)
         except Exception:  # noqa: BLE001 - invalid JSON or invalid shape
             logger.warning("Gemini reply was not valid JSON for the schema")
             last_kind = "invalid"
             continue
+        if not reply.points:
+            logger.warning("Gemini reply had no points")
+            last_kind = "invalid"
+            continue
+        return reply
 
     if last_kind == "timeout":
         raise TimeoutAnalysisError()
