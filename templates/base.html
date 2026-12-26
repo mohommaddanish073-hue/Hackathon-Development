@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BriefReady{% endblock %}</title>
+  <meta name="description" content="BriefReady turns vague client requests into clear project briefs with the right questions to ask.">
+  <meta name="theme-color" content="#F7F7F8">
+  <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}" data-page="{% block page_id %}public{% endblock %}" data-brief-id="{% block brief_id %}public{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% block body %}{% endblock %}
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="copy-fallback" id="copy-fallback" hidden>
+    <div class="copy-fallback-card" role="dialog" aria-modal="true" aria-labelledby="copy-fallback-title">
+      <h2 id="copy-fallback-title">Copy the text below</h2>
+      <p>Your browser did not allow automatic copy. The text is selected: press Ctrl+C (or Cmd+C) to copy it.</p>
+      <textarea id="copy-fallback-text" class="form-control" rows="8" readonly></textarea>
+      <div class="row-actions">
+        <button class="btn btn-soft btn-sm" type="button" data-action="copy-fallback-select">Select text</button>
+        <button class="btn btn-primary btn-sm" type="button" data-action="copy-fallback-close">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="{% static 'vendor/bootstrap.bundle.min.js' %}" defer></script>
+  <script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}app-body{% endblock %}
+{% block body %}
+{% url 'briefs:dashboard' as dashboard_url %}
+<div class="app-frame">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-top">
+      {% include 'partials/logo.html' with logo_href=dashboard_url %}
+      <button class="icon-btn sidebar-close" type="button" data-drawer-close aria-label="Close menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="side-nav" aria-label="Sections">
+      <a class="nav-item{% if request.resolver_match.url_name == 'dashboard' %} active{% endif %}" href="{% url 'briefs:dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>
+        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+      </a>
+      <a class="nav-item{% if request.resolver_match.url_name == 'new_brief' %} active{% endif %}" href="{% url 'briefs:new_brief' %}"{% if request.resolver_match.url_name == 'new_brief' %} aria-current="page"{% endif %}>
+        <i data-lucide="file-plus-2"></i><span>New Brief</span>
+      </a>
+      <a class="nav-item{% if request.resolver_match.url_name == 'my_briefs' %} active{% endif %}" href="{% url 'briefs:my_briefs' %}"{% if request.resolver_match.url_name == 'my_briefs' %} aria-current="page"{% endif %}>
+        <i data-lucide="files"></i><span>My Briefs</span>
+      </a>
+      <a class="nav-item{% if request.resolver_match.url_name == 'help' %} active{% endif %}" href="{% url 'briefs:help' %}"{% if request.resolver_match.url_name == 'help' %} aria-current="page"{% endif %}>
+        <i data-lucide="circle-help"></i><span>Help</span>
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-note">
+        <i data-lucide="shield-check"></i>
+        <div><strong>Private to this browser</strong>No login needed. Briefs stay in this browser.</div>
+      </div>
+    </div>
+    <svg class="sidebar-corner" viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 120 C40 62 104 20 208 0 L260 0 L260 44 C164 44 92 82 62 120 Z" fill="#171717"/>
+      <path d="M0 120 C28 82 78 42 148 24 C100 44 54 82 28 120 Z" fill="#DC2626"/>
+    </svg>
+  </aside>
+  <div class="drawer-backdrop" data-drawer-close></div>
+  <div class="app-shell">
+    <header class="app-topbar">
+      <button class="icon-btn" type="button" data-drawer-open aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      {% include 'partials/logo.html' with logo_href=dashboard_url %}
+    </header>
+    <main class="app-main" id="main" tabindex="-1">
+      {% block app_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

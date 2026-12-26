@@ -1,0 +1,77 @@
+{% extends 'base_app.html' %}
+{% block title %}My Briefs · BriefReady{% endblock %}
+{% block page_id %}my-briefs{% endblock %}
+{% block app_content %}
+<div class="page-top">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'briefs:dashboard' %}">Dashboard</a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">My Briefs</span>
+  </nav>
+  <div class="page-actions">
+    <a class="btn btn-primary btn-sm" href="{% url 'briefs:new_brief' %}"><i data-lucide="plus"></i> New Brief</a>
+  </div>
+</div>
+<header class="page-head">
+  <h1 class="page-title">My Briefs</h1>
+  <p class="page-sub">Saved and draft briefs, newest first.</p>
+</header>
+
+<form class="search-row" method="get" action="{% url 'briefs:my_briefs' %}" role="search">
+  <label class="sr-only" for="brief-search">Search by title</label>
+  <input class="form-control" id="brief-search" type="search" name="q" value="{{ query }}" placeholder="Search by title">
+  <button class="btn btn-soft" type="submit"><i data-lucide="search"></i> Search</button>
+  {% if query %}<a class="btn btn-link-soft" href="{% url 'briefs:my_briefs' %}">Clear</a>{% endif %}
+</form>
+
+<p class="note-line"><i data-lucide="monitor-smartphone"></i> <span>Briefs are tied to this browser. Clearing browser data removes access.</span></p>
+
+{% if briefs %}
+  <div class="brief-list">
+    {% for row in briefs %}
+    <div class="card brief-row" data-brief-row data-brief-id="{{ row.id }}">
+      <a class="brief-row-main" href="{% url 'briefs:review' row.id %}">
+        <span class="brief-row-title">{{ row.title }}</span>
+        <span class="brief-row-meta">
+          <span class="chip chip-{{ row.state_key }}">{{ row.state }}</span>
+          {{ row.date|date:"j M Y" }} &nbsp;·&nbsp; {{ row.open }} open point{{ row.open|pluralize }} &nbsp;·&nbsp; {{ row.points }} point{{ row.points|pluralize }}
+        </span>
+      </a>
+      {% include 'partials/score_badge.html' with percent=row.percent band=row.band %}
+      <div class="brief-row-actions">
+        <a class="btn btn-soft btn-xs" href="{% url 'briefs:review' row.id %}">Open</a>
+        <button class="btn btn-soft btn-xs" type="button" data-action="rename-brief" data-brief-id="{{ row.id }}" data-title="{{ row.title }}"><i data-lucide="pencil"></i> Rename</button>
+        <button class="btn btn-soft btn-xs" type="button" data-action="duplicate-brief" data-brief-id="{{ row.id }}"><i data-lucide="copy-plus"></i> Duplicate</button>
+        <button class="btn btn-danger-soft btn-xs" type="button" data-action="delete-brief" data-brief-id="{{ row.id }}" data-confirm="Delete &quot;{{ row.title }}&quot;? This removes its points, answers and history."><i data-lucide="trash-2"></i> Delete</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% elif query %}
+  <div class="empty-card card">
+    <i data-lucide="search-x"></i>
+    <h3>No briefs match "{{ query }}"</h3>
+    <p>Try a different title, or clear the search.</p>
+  </div>
+{% else %}
+  <div class="empty-card card">
+    <i data-lucide="inbox"></i>
+    <h3>No briefs yet</h3>
+    <p>Start by creating your first project brief.</p>
+    <div style="margin-top: 14px;"><a class="btn btn-primary btn-sm" href="{% url 'briefs:new_brief' %}">New Brief <i data-lucide="arrow-right"></i></a></div>
+  </div>
+{% endif %}
+
+<dialog class="br-dialog" id="rename-dialog" aria-labelledby="rename-title">
+  <form method="dialog" novalidate>
+    <h2 id="rename-title">Rename brief</h2>
+    <label class="form-label" for="rename-input">Title</label>
+    <input class="form-control" id="rename-input" name="title" maxlength="120" autocomplete="off">
+    <p class="form-error" data-error hidden></p>
+    <div class="row-actions">
+      <button class="btn btn-soft btn-sm" type="button" data-action="dialog-close">Cancel</button>
+      <button class="btn btn-primary btn-sm" type="submit">Save name</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

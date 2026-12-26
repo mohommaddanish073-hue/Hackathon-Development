@@ -1,0 +1,125 @@
+{% extends 'base_app.html' %}
+{% block title %}New Brief · BriefReady{% endblock %}
+{% block page_id %}new-brief{% endblock %}
+{% block app_content %}
+<div class="page-top">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'briefs:dashboard' %}">Dashboard</a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">New Brief</span>
+  </nav>
+</div>
+<header class="page-head">
+  <h1 class="page-title">New brief</h1>
+  <p class="page-sub">Paste the client's request. BriefReady separates what is confirmed, unclear and missing.</p>
+</header>
+
+{% if limit_error %}
+<div class="alert-inline alert-error" role="alert"><i data-lucide="circle-alert"></i> <span>{{ limit_error }}</span></div>
+{% endif %}
+
+<div class="newbrief-grid">
+  <form method="post" novalidate id="brief-form" class="card form-card" data-form="new-brief">
+    {% csrf_token %}
+    <div class="field">
+      <div class="field-head">
+        <label class="form-label" for="id_request_text">Client request</label>
+        <span class="counter" id="request-counter">0 / 5,000</span>
+      </div>
+      {{ form.request_text }}
+      {% if form.request_text.errors %}<p class="form-error" role="alert">{{ form.request_text.errors.0 }}</p>{% endif %}
+      <p class="field-hint">10 to 5,000 characters. Paste the message as the client sent it.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-7">
+        <div class="field">
+          <label class="form-label" for="id_title">Title <span class="optional">Optional</span></label>
+          {{ form.title }}
+          {% if form.title.errors %}<p class="form-error" role="alert">{{ form.title.errors.0 }}</p>{% endif %}
+          <p class="field-hint">AI suggests a title if you leave this empty.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-5">
+        <div class="field">
+          <label class="form-label" for="id_project_type">Project type</label>
+          {{ form.project_type }}
+          <p class="field-hint">Auto-detect works for most requests.</p>
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend class="form-label">Reference links <span class="optional">Optional, up to {{ max_links }}</span></legend>
+      <div id="link-rows" data-max-links="{{ max_links }}">
+        {% for row in link_rows %}
+        <div class="link-row" data-link-row>
+          <input class="form-control form-control-sm" type="url" name="link_url" value="{{ row.url }}" placeholder="https://example.com/inspo" maxlength="500" aria-label="Reference link {{ forloop.counter }}">
+          <input class="form-control form-control-sm" type="text" name="link_note" value="{{ row.note }}" placeholder="Short note: what do you like about it?" maxlength="240" aria-label="Short note for link {{ forloop.counter }}">
+          <button class="icon-btn danger" type="button" data-action="remove-link-row" aria-label="Remove link {{ forloop.counter }}" title="Remove link"><i data-lucide="x"></i></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% for err in link_errors %}<p class="form-error" role="alert">{{ err }}</p>{% endfor %}
+      <button class="btn btn-soft btn-sm" type="button" data-action="add-link-row"><i data-lucide="plus"></i> Add link</button>
+    </fieldset>
+
+    <p class="privacy-note"><i data-lucide="shield"></i> <span>Your text is sent to Google Gemini for analysis. Do not paste passwords or private data.</span></p>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" id="analyze-btn">Analyze Request <i data-lucide="arrow-right"></i></button>
+      <button class="btn btn-soft" type="button" data-action="try-example" data-sample="{{ demo_sample }}">Try an example</button>
+      <a class="btn btn-link-soft" href="{% url 'briefs:dashboard' %}" data-action="cancel-new">Cancel</a>
+    </div>
+  </form>
+
+  <aside class="newbrief-side" aria-label="Tips">
+    <div class="card tip-card">
+      <h2 class="tip-title"><i data-lucide="lightbulb"></i> What happens next</h2>
+      <ol class="tip-steps">
+        <li>BriefReady splits the message into points and marks each one Confirmed, Unclear or Missing.</li>
+        <li>Every Confirmed point needs exact words from the client. A guess never becomes a fact.</li>
+        <li>You get short questions to send to the client, most important first.</li>
+        <li>Record the answers, edit the brief and export a PDF.</li>
+      </ol>
+    </div>
+    <div class="card tip-card">
+      <h2 class="tip-title"><i data-lucide="shield-check"></i> Privacy</h2>
+      <p class="muted" style="font-size: 13.5px;">Your briefs stay tied to this browser. No login is needed. Reference links are never opened by BriefReady.</p>
+    </div>
+  </aside>
+</div>
+
+{% if analysis_error %}
+<section class="card incomplete-panel" id="incomplete-panel" tabindex="-1" aria-labelledby="incomplete-title">
+  <div class="incomplete-head">
+    <span class="badge-warn" id="incomplete-title"><i data-lucide="triangle-alert"></i> Incomplete analysis</span>
+  </div>
+  <p class="incomplete-msg" role="alert">{{ analysis_error }}</p>
+  {% if error_code == 'demo_scope' %}
+  <p class="muted">Demo mode only analyses the example request. Add a GEMINI_API_KEY to your .env file for live analysis of any text.</p>
+  {% endif %}
+  <h3>Rule findings so far</h3>
+  <p class="muted">These come from fixed rules only. They are not a finished analysis and no score is given. Nothing was saved.</p>
+  <dl class="findings-grid">
+    <div>
+      <dt>Vague words</dt>
+      <dd>{% for w in findings.vague_words %}<span class="find-chip">{{ w.word }}</span>{% empty %}<span class="muted">None found</span>{% endfor %}</dd>
+    </div>
+    <div>
+      <dt>Dates</dt>
+      <dd>{% for d in findings.dates %}<span class="find-chip">{{ d.text }}</span>{% empty %}<span class="muted">None found</span>{% endfor %}</dd>
+    </div>
+    <div>
+      <dt>Amounts</dt>
+      <dd>{% for a in findings.amounts %}<span class="find-chip">{{ a.text }}</span>{% empty %}<span class="muted">None found</span>{% endfor %}</dd>
+    </div>
+    <div>
+      <dt>Sentences</dt>
+      <dd>{{ findings.sentences|length }}</dd>
+    </div>
+  </dl>
+  <button class="btn btn-primary btn-sm" type="button" data-action="retry-analysis"><i data-lucide="refresh-cw"></i> Retry</button>
+</section>
+{% endif %}
+{% endblock %}

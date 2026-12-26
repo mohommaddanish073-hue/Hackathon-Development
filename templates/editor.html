@@ -1,0 +1,54 @@
+{% extends 'base_app.html' %}
+{% block title %}Edit Brief · {{ brief.title }} · BriefReady{% endblock %}
+{% block page_id %}editor{% endblock %}
+{% block brief_id %}{{ brief.id }}{% endblock %}
+{% block app_content %}
+<div class="page-top">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'briefs:dashboard' %}">Dashboard</a>
+    <i data-lucide="chevron-right"></i>
+    <a href="{% url 'briefs:review' brief.id %}">{{ brief.title }}</a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">Edit Brief</span>
+  </nav>
+  <div class="page-actions">
+    <span class="save-state" data-save-state>All changes saved</span>
+  </div>
+</div>
+
+<div class="editor-head">
+  <div>
+    <h1 class="page-title">{{ brief.title }}</h1>
+    <p class="page-sub">
+      <span class="chip">{{ brief.project_type }}</span>
+      <span class="chip chip-{{ brief.state }}" data-state-chip>{{ brief.state_label }}</span>
+    </p>
+  </div>
+  <div class="editor-toolbar">
+    <button class="btn btn-primary btn-sm" type="button" data-action="save-brief"><i data-lucide="save"></i> Save Brief</button>
+    <button class="btn btn-soft btn-sm" type="button" data-action="copy-brief"><i data-lucide="copy"></i> Copy Brief</button>
+    <button class="btn btn-soft btn-sm" type="button" data-action="copy-questions"><i data-lucide="list-checks"></i> Copy Client Questions</button>
+    <button class="btn btn-soft btn-sm" type="button" data-action="export-pdf"><i data-lucide="file-down"></i> Export PDF</button>
+    <a class="btn btn-soft btn-sm" href="{% url 'briefs:review' brief.id %}"><i data-lucide="arrow-left"></i> Review Requirements</a>
+  </div>
+</div>
+<p class="hint-line"><i data-lucide="info"></i> Empty sections read "To be confirmed". Sections you edit are never overwritten when the review changes.</p>
+
+<div class="editor-layout">
+  <div class="editor-sections" id="editor-sections">
+    {% for section in sections %}
+      {% include 'partials/editor_section.html' %}
+    {% endfor %}
+  </div>
+  <aside class="editor-side" aria-label="Brief tools">
+    <details class="card request-readonly">
+      <summary><i data-lucide="message-square-quote"></i> Client request (read only)</summary>
+      <p class="request-text">{{ brief.original_request }}</p>
+      <p class="hint-line"><i data-lucide="lock"></i> Change the request on the Review screen to reanalyze it.</p>
+    </details>
+    <button class="btn btn-outline-red btn-sm btn-block" type="button" data-action="add-section"><i data-lucide="plus"></i> Add section</button>
+    <p class="hint-line"><i data-lucide="save"></i> Press Save Brief to store your edits. Unsaved edits show a marker and a warning if you leave.</p>
+  </aside>
+</div>
+{{ question_texts|json_script:"question-texts" }}
+{% endblock %}

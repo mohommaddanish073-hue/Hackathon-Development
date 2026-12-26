@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}BriefReady · Turn vague requests into clear project briefs{% endblock %}
+{% block page_id %}landing{% endblock %}
+{% block body %}
+<header class="public-header">
+  <div class="container-xl inner">
+    {% include 'partials/logo.html' with logo_href='/' %}
+    <nav class="public-nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="public-actions">
+      <a class="btn btn-soft btn-sm" href="{% url 'briefs:my_briefs' %}">My Briefs</a>
+      <a class="btn btn-primary btn-sm" href="{% url 'briefs:new_brief' %}">New Brief</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="landing-main">
+  <section class="hero">
+    <div class="container-xl">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="dot" aria-hidden="true"></span> Turn vague requests into clarity</span>
+          <h1>Turn vague requests into <span class="hl">clear</span> project briefs</h1>
+          <p class="hero-lead">Paste a client's request and get a structured brief with the right questions to ask. BriefReady shows what is confirmed, what is unclear and what is missing, using the client's own words as proof.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="{% url 'briefs:new_brief' %}">Get Started <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn-soft" href="#how"><i data-lucide="play"></i> Learn More</a>
+          </div>
+        </div>
+        <div class="hero-art-wrap">
+          <svg class="hero-art" viewBox="0 0 480 420" role="img" aria-label="A document card with a red checkmark inside an orbit ring with sparkles">
+            <defs>
+              <radialGradient id="hero-blob" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="68%" stop-color="#F1F1F3"/>
+                <stop offset="100%" stop-color="#F7F7F8" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hero-check" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="100%" stop-color="#B91C1C"/>
+              </linearGradient>
+              <filter id="hero-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#171717" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+            <circle cx="245" cy="208" r="192" fill="url(#hero-blob)"/>
+            <path d="M372 306 C430 258 472 286 478 350 C480 384 450 404 412 400 C372 396 352 348 372 306 Z" fill="#171717" opacity=".06"/>
+            <g filter="url(#hero-shadow)" transform="rotate(-11 235 200)">
+              <rect x="150" y="74" width="196" height="250" rx="26" fill="#9A9AA1" opacity=".38"/>
+              <rect x="140" y="62" width="196" height="250" rx="26" fill="#171717"/>
+              <rect x="126" y="48" width="196" height="250" rx="26" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+              <rect x="156" y="86" width="136" height="13" rx="6.5" fill="#171717"/>
+              <rect x="156" y="122" width="118" height="10" rx="5" fill="#D4D4D8"/>
+              <rect x="156" y="146" width="136" height="10" rx="5" fill="#E4E4E7"/>
+              <rect x="156" y="170" width="96" height="10" rx="5" fill="#E4E4E7"/>
+              <rect x="156" y="194" width="122" height="10" rx="5" fill="#E4E4E7"/>
+              <rect x="156" y="218" width="70" height="10" rx="5" fill="#E4E4E7"/>
+            </g>
+            <circle cx="326" cy="276" r="33" fill="#F7F7F8"/>
+            <circle cx="326" cy="276" r="28" fill="url(#hero-check)"/>
+            <path d="M313 276 L323 286 L340 266" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M60 304 C26 252 126 154 288 124 C376 108 442 120 436 168" stroke="#DC2626" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M402 56 Q406 76 426 80 Q406 84 402 104 Q398 84 378 80 Q398 76 402 56 Z" fill="#171717"/>
+            <path d="M438 104 Q440.6 114.4 451 117 Q440.6 119.6 438 130 Q435.4 119.6 425 117 Q435.4 114.4 438 104 Z" fill="#171717"/>
+            <path d="M112 84 Q114.4 93 123 95.4 Q114.4 97.8 112 107 Q109.6 97.8 101 95.4 Q109.6 93 112 84 Z" fill="#DC2626"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="padding-top: 26px;">
+    <div class="container-xl">
+      <div class="feature-strip">
+        <div class="feature-item">
+          <span class="feature-icon"><i data-lucide="zap"></i></span>
+          <div><h3>Save Time</h3><p>Get structured briefs instantly from one pasted message.</p></div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon"><i data-lucide="target"></i></span>
+          <div><h3>Stay Focused</h3><p>Ask the right questions, most important first.</p></div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon"><i data-lucide="chart-no-axes-column"></i></span>
+          <div><h3>Work Smarter</h3><p>Deliver better results with no hidden guesses.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container-xl">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Four steps from message to brief</h2>
+        <p>A guess never becomes a fact. Every confirmed point needs the client's own words.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Paste</h3>
+          <p>Paste the client's request from chat or email. No login is needed.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Review</h3>
+          <p>See what is Confirmed, Unclear and Missing. Each point shows the client's own words as proof.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Clarify</h3>
+          <p>Copy the short questions, send them to the client and record who gave each answer.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h3>Export</h3>
+          <p>Edit the brief, copy it or download a clean PDF. Unknown details stay "To be confirmed".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="example">
+    <div class="container-xl">
+      <div class="section-head">
+        <span class="eyebrow">Example</span>
+        <h2>One message in, a clear brief out</h2>
+      </div>
+      <div class="example-wrap">
+        <div class="card example-card">
+          <span class="eyebrow">Client message</span>
+          <p class="example-message">"I want a modern e-commerce website for my clothing business, with user login, product pages and online payment. My budget is Rs 30,000."</p>
+        </div>
+        <div class="card example-card">
+          <span class="eyebrow">BriefReady review</span>
+          <ul class="example-list">
+            <li><i data-lucide="circle-check" class="ok"></i> <span><strong>Confirmed (5):</strong> e-commerce website, user login, product pages, online payment, budget Rs 30,000</span></li>
+            <li><i data-lucide="circle-alert" class="warn"></i> <span><strong>Unclear (1):</strong> "modern" &mdash; which visual style?</span></li>
+            <li><i data-lucide="circle-x" class="miss"></i> <span><strong>Missing (5):</strong> deadline, number of products, photos and text owner, payment methods, definition of done</span></li>
+          </ul>
+          <div class="example-foot">
+            <span class="score-badge score-badge-fair"><strong>50%</strong><span>Fair</span></span>
+            <span>5 confirmed and 1 unclear point out of 11.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container-xl">
+      <div class="card about-card">
+        <div>
+          <h2>About BriefReady</h2>
+          <p>Clients often send unclear requests, and builders end up guessing. BriefReady reads one request and separates what is confirmed, unclear and missing, with the client's own words as proof.</p>
+          <p>It prepares the questions to ask, records who answered each one, and builds an editable brief you can copy or download as a PDF. A guess never becomes a fact.</p>
+        </div>
+        <ul class="about-points">
+          <li><i data-lucide="check"></i> Each Confirmed point needs exact words from the client.</li>
+          <li><i data-lucide="check"></i> Your suggestions stay "proposed" until the client agrees.</li>
+          <li><i data-lucide="check"></i> No account, no setup. Your briefs stay in your browser.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container-xl">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>What is stored?</summary>
+          <div class="faq-body"><p>The requests you paste, the points, answers, questions and briefs you create are stored in this app's database. They are linked to a random ID in your browser session, so each browser sees only its own briefs.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my text sent to AI?</summary>
+          <div class="faq-body"><p>Yes. Your request is sent to Google Gemini for analysis. Do not paste passwords or private data. Fixed rules also run locally for vague words, dates and amounts.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why is a point Unclear?</summary>
+          <div class="faq-body"><p>Unclear means the client mentioned something that can mean different things, such as "modern", or that the supporting quote could not be checked against the request. BriefReady never turns a guess into a fact.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use it without an account?</summary>
+          <div class="faq-body"><p>Yes. BriefReady has no login or sign-up. Saved briefs are listed under My Briefs in the same browser. Clearing browser data removes access to them.</p></div>
+        </details>
+      </div>
+
+      <div class="cta-band">
+        <div style="position: relative; z-index: 1;">
+          <h2>Ready to turn a vague request into a clear brief?</h2>
+          <p>Paste a message and see what is confirmed, unclear and missing in seconds.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'briefs:new_brief' %}">Create a Brief <i data-lucide="arrow-right"></i></a>
+        <svg class="cta-shape" viewBox="0 0 260 200" aria-hidden="true" focusable="false">
+          <path d="M40 200 C120 120 190 60 260 30 L260 84 C210 104 160 144 124 200 Z" fill="#DC2626"/>
+          <path d="M124 200 C180 144 230 114 260 104 L260 200 Z" fill="#2A2A2A"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <footer class="public-footer">
+    <div class="container-xl inner">
+      {% include 'partials/logo.html' with logo_href='/' %}
+      <p>BriefReady turns vague client requests into clear project briefs without presenting guesses as facts.</p>
+      <div class="foot-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="{% url 'briefs:help' %}">Help</a>
+      </div>
+    </div>
+  </footer>
+</main>
+{% endblock %}

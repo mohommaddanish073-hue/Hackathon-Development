@@ -1,0 +1,4 @@
+<span class="score-badge score-badge-{{ band|slugify }}">
+  <strong>{% if percent is not None %}{{ percent }}%{% else %}–{% endif %}</strong>
+  <span>{{ band }}</span>
+</span>

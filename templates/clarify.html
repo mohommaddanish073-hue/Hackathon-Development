@@ -1,0 +1,183 @@
+{% extends 'base_app.html' %}
+{% block title %}Clarify · {{ brief.title }} · BriefReady{% endblock %}
+{% block page_id %}clarify{% endblock %}
+{% block brief_id %}{{ brief.id }}{% endblock %}
+{% block app_content %}
+<div class="page-top">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'briefs:dashboard' %}">Dashboard</a>
+    <i data-lucide="chevron-right"></i>
+    <a href="{% url 'briefs:review' brief.id %}">{{ brief.title }}</a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">Clarify</span>
+  </nav>
+  <div class="page-actions">
+    <a class="btn btn-soft btn-sm" href="{% url 'briefs:review' brief.id %}"><i data-lucide="arrow-left"></i> Back to Review</a>
+  </div>
+</div>
+
+{% if summary %}
+<section class="card summary-card">
+  <span class="eyebrow">Clarification</span>
+  <div class="summary-head">
+    <h1 class="page-title">{% if open_points %}What remains{% else %}All points are resolved{% endif %}</h1>
+    <div class="score-block">
+      <div class="score-ring" style="--pct: {{ score.percent|default:0 }}" role="img" aria-label="Score: {% if score.percent is not None %}{{ score.percent }} percent{% else %}not rated{% endif %}">
+        <span>{% if score.percent is not None %}{{ score.percent }}%{% else %}–{% endif %}</span>
+      </div>
+      <div class="score-meta"><strong>{{ score.band }}</strong><span>{{ score.earned|floatformat:"-1" }} of {{ score.applicable }} point{{ score.applicable|pluralize }} earned</span></div>
+    </div>
+  </div>
+  {% if open_points %}
+    <p>These points still need an answer from the client. You can open the editor at any time: open points show as "To be confirmed".</p>
+    <ul class="remaining-list">
+      {% for r in open_points %}
+      <li>
+        <span class="status-icon status-{{ r.key }}"><i data-lucide="alert-circle"></i></span>
+        <span class="remaining-name">{{ r.name }}</span>
+        <span class="status-chip status-chip-{{ r.key }}">{{ r.label }}</span>
+        <a class="btn btn-soft btn-sm" href="?point={{ r.id }}">Clarify <i data-lucide="arrow-right"></i></a>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Every point is Confirmed or Not applicable. Your brief is ready to edit and export.</p>
+  {% endif %}
+  <div class="d-flex flex-wrap gap-2" style="margin-top: 18px;">
+    <a class="btn btn-primary" href="{% url 'briefs:editor' brief.id %}">Open Editor <i data-lucide="arrow-right"></i></a>
+    <a class="btn btn-soft" href="{% url 'briefs:review' brief.id %}">Back to Review</a>
+  </div>
+</section>
+{% else %}
+<section class="card clarify-wrap">
+  <div class="clarify-progress">
+    <span class="step-count">{{ position }} of {{ total }}</span>
+    <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="{{ total }}" aria-valuenow="{{ position }}" aria-label="Clarification step {{ position }} of {{ total }}">
+      <span style="width: {{ progress_pct }}%"></span>
+    </div>
+  </div>
+  <div class="clarify-head">
+    <h1 class="clarify-title">{{ point.category }}</h1>
+    <span class="status-chip status-chip-{{ point.effective_key }}">{{ point_label }}</span>
+  </div>
+  {% if error_message %}
+  <div class="alert-inline alert-error" role="alert"><i data-lucide="circle-alert"></i> <span>{{ error_message }}</span></div>
+  {% endif %}
+
+  <section class="clarify-block">
+    <h2 class="block-label">Client wrote:</h2>
+    {% if point.quote_verified %}
+      <blockquote class="client-quote">"{{ point.quote }}"</blockquote>
+    {% elif point.answer_source == 'client' and point.answer %}
+      <blockquote class="client-quote">"{{ point.answer }}"<span class="muted">Client's later answer{% if point.answer_at %} ({{ point.answer_at|date:"j M Y" }}){% endif %}</span></blockquote>
+    {% else %}
+      <p class="muted">The client did not mention this.</p>
+    {% endif %}
+  </section>
+
+  <section class="clarify-block">
+    <h2 class="block-label">Why it matters</h2>
+    <p>{% if point.reason %}{{ point.reason }}{% else %}This detail changes the work. A wrong guess here can change the price or the result.{% endif %}</p>
+  </section>
+
+  <section class="clarify-block">
+    <h2 class="block-label">Suggested question</h2>
+    <div class="question-box">
+      <p id="suggested-question">{{ question_text }}</p>
+      <button class="btn btn-soft btn-sm" type="button" data-action="copy-text" data-copy-target="suggested-question"><i data-lucide="copy"></i> Copy Question</button>
+    </div>
+  </section>
+
+  <form method="post" action="{% url 'briefs:point_answer' brief.id point.id %}" id="clarify-form" novalidate data-page-form="clarify">
+    {% csrf_token %}
+    {% if choices %}
+    <fieldset class="clarify-block">
+      <legend class="block-label">Pick the closest choice</legend>
+      <div class="choice-grid">
+        {% for ch in choices %}
+        <label class="choice-card">
+          <input type="radio" name="choice" value="{{ ch.index }}"{% if draft.choice == ch.index|stringformat:"s" %} checked{% endif %}>
+          <span class="choice-body">
+            <span class="choice-label">{{ ch.label }}</span>
+            {% if ch.description %}<span class="choice-desc">{{ ch.description }}</span>{% endif %}
+            {% if ch.effect %}<span class="choice-effect"><strong>Suggestion:</strong> {{ ch.effect }}</span>{% endif %}
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+      <details class="explain-more">
+        <summary>Explain these</summary>
+        <ul class="explain-list">
+          {% for ch in choices %}
+          <li><strong>{{ ch.label }}</strong>{% if ch.description %} &mdash; {{ ch.description }}{% endif %}{% if ch.effect %} What this means for the work: {{ ch.effect }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </details>
+    </fieldset>
+    {% endif %}
+
+    <div class="clarify-block">
+      <label class="block-label" for="answer-text">My own answer</label>
+      <textarea class="form-control" id="answer-text" name="answer_text" rows="3" maxlength="600" placeholder="Type the answer in your own words.">{{ draft.answer }}</textarea>
+    </div>
+
+    <fieldset class="clarify-block">
+      <legend class="block-label">Who gave this answer?</legend>
+      <div class="who-grid">
+        <label class="who-card">
+          <input type="radio" name="mode" value="client"{% if draft.mode == 'client' %} checked{% endif %}>
+          <span><strong>The client</strong><small>This becomes Confirmed and counts in the score.</small></span>
+        </label>
+        <label class="who-card">
+          <input type="radio" name="mode" value="user"{% if draft.mode == 'user' %} checked{% endif %}>
+          <span><strong>My suggestion</strong><small>Stays Unclear (proposed) until the client agrees.</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="clarify-actions">
+      <button class="btn btn-primary" type="submit">Save answer</button>
+      {% if next_point %}
+      <a class="btn btn-soft" href="?point={{ next_point.id }}">Skip for now <i data-lucide="arrow-right"></i></a>
+      {% else %}
+      <a class="btn btn-soft" href="?done=1">Skip for now <i data-lucide="arrow-right"></i></a>
+      {% endif %}
+    </div>
+  </form>
+
+  <section class="clarify-block ref-block">
+    <h2 class="block-label">Add reference link</h2>
+    <form class="ref-form" data-form="add-link" data-point-id="{{ point.id }}" data-brief-id="{{ brief.id }}" novalidate>
+      <div class="row g-2">
+        <div class="col-12 col-md-6">
+          <label class="sr-only" for="ref-url">Reference link</label>
+          <input class="form-control" id="ref-url" name="url" type="url" placeholder="https://example.com/inspo" maxlength="500">
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="sr-only" for="ref-note">What do you like about it?</label>
+          <input class="form-control" id="ref-note" name="note" placeholder="What do you like about it?" maxlength="240">
+        </div>
+        <div class="col-12 col-md-2">
+          <button class="btn btn-soft w-100" type="submit">Add link</button>
+        </div>
+      </div>
+      <p class="form-error" data-error hidden></p>
+    </form>
+    <div id="clarify-links">{% include 'partials/clarify_links.html' %}</div>
+  </section>
+
+  <div class="clarify-nav">
+    {% if prev_point %}
+      <a class="btn btn-soft" href="?point={{ prev_point.id }}"><i data-lucide="arrow-left"></i> Back</a>
+    {% else %}
+      <a class="btn btn-soft" href="{% url 'briefs:review' brief.id %}"><i data-lucide="arrow-left"></i> Back</a>
+    {% endif %}
+    {% if next_point %}
+      <a class="btn btn-soft" href="?point={{ next_point.id }}">Next <i data-lucide="arrow-right"></i></a>
+    {% else %}
+      <a class="btn btn-soft" href="?done=1">Next <i data-lucide="arrow-right"></i></a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base_app.html' %}
+{% block title %}{{ brief.title }} · Review · BriefReady{% endblock %}
+{% block page_id %}review{% endblock %}
+{% block brief_id %}{{ brief.id }}{% endblock %}
+{% block app_content %}
+<div class="page-top">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'briefs:dashboard' %}">Dashboard</a>
+    <i data-lucide="chevron-right"></i>
+    <a href="{% url 'briefs:my_briefs' %}">My Briefs</a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">Review</span>
+  </nav>
+  <div class="page-actions">
+    <span class="save-state" data-save-state>All changes saved</span>
+    <button class="btn btn-soft btn-sm" type="button" data-action="export-pdf"><i data-lucide="file-down"></i> Export PDF</button>
+    <a class="btn btn-primary btn-sm" href="{% url 'briefs:editor' brief.id %}"><i data-lucide="pen-line"></i> Open Editor</a>
+  </div>
+</div>
+<header class="brief-head">
+  <h1 class="page-title">{{ brief.title }}</h1>
+  <p class="page-sub">
+    <span class="chip">{{ brief.project_type }}</span>
+    <span class="chip chip-{{ brief.state }}" data-state-chip>{{ brief.state_label }}</span>
+    <span>{{ brief.created_at|date:"j M Y" }}</span>
+  </p>
+</header>
+<div class="review-grid">
+  <div class="review-left" id="review-left">
+    {% include 'partials/review_left.html' %}
+  </div>
+  <div class="review-right" id="review-right">
+    {% include 'partials/review_right.html' %}
+  </div>
+</div>
+{% endblock %}

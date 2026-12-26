@@ -1,0 +1,59 @@
+<section class="card panel request-panel" aria-labelledby="request-heading">
+  <div class="panel-head">
+    <div>
+      <span class="eyebrow">Client request</span>
+      <h2 id="request-heading" class="sr-only">Client request</h2>
+    </div>
+    <button class="btn btn-soft btn-sm" type="button" data-action="edit-request"><i data-lucide="pencil"></i> Edit</button>
+  </div>
+  <div data-view="request">
+    <p class="request-text" id="request-text">{% for seg in segments %}{% if seg.pids %}<mark class="quote-mark" data-pids="{{ seg.pids }}">{{ seg.text }}</mark>{% else %}{{ seg.text }}{% endif %}{% endfor %}</p>
+    <p class="hint-line"><i data-lucide="mouse-pointer-click"></i> Select a point to see the client's words behind it.</p>
+  </div>
+  <form class="request-edit d-none" data-form="reanalyze" novalidate>
+    <label class="form-label" for="request-input">Client request</label>
+    <textarea id="request-input" class="form-control" rows="8" maxlength="5000">{{ brief.original_request }}</textarea>
+    <p class="warn-line"><i data-lucide="triangle-alert"></i> Reanalysis replaces the points, answers and proposals for this brief. Your old points stay until the new analysis fully succeeds.</p>
+    <p class="form-error" data-error="request" hidden></p>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary btn-sm" type="submit">Reanalyze</button>
+      <button class="btn btn-soft btn-sm" type="button" data-action="cancel-request">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<section class="card panel questions-panel" aria-labelledby="questions-heading">
+  <div class="panel-head">
+    <h2 id="questions-heading" class="panel-title">Client questions ({{ questions|length }})</h2>
+    <button class="btn btn-soft btn-sm" type="button" data-action="toggle-add-question"><i data-lucide="plus"></i> Add</button>
+  </div>
+  <form class="add-inline-form d-none" data-form="add-question" novalidate>
+    <label class="sr-only" for="new-question-input">New question</label>
+    <textarea id="new-question-input" class="form-control form-control-sm" rows="2" maxlength="320" placeholder="Type a question for the client"></textarea>
+    <p class="form-error" data-error hidden></p>
+    <div class="row-actions">
+      <button class="btn btn-primary btn-xs" type="submit">Add question</button>
+      <button class="btn btn-soft btn-xs" type="button" data-action="cancel-add-question">Cancel</button>
+    </div>
+  </form>
+  {% if questions %}
+    <ol class="question-list" id="question-list">
+      {% for q in questions %}
+      <li class="question-item" data-question-id="{{ q.id }}">
+        <span class="question-num">{{ forloop.counter }}</span>
+        <span class="question-text">{{ q.text }}</span>
+        <span class="question-actions">
+          <button class="icon-btn" type="button" data-action="question-move" data-direction="up" data-question-id="{{ q.id }}" aria-label="Move question {{ forloop.counter }} up" title="Move up"{% if forloop.first %} disabled{% endif %}><i data-lucide="arrow-up"></i></button>
+          <button class="icon-btn" type="button" data-action="question-move" data-direction="down" data-question-id="{{ q.id }}" aria-label="Move question {{ forloop.counter }} down" title="Move down"{% if forloop.last %} disabled{% endif %}><i data-lucide="arrow-down"></i></button>
+          <button class="icon-btn" type="button" data-action="question-edit" data-question-id="{{ q.id }}" aria-label="Edit question {{ forloop.counter }}" title="Edit"><i data-lucide="pencil"></i></button>
+          <button class="icon-btn danger" type="button" data-action="question-delete" data-question-id="{{ q.id }}" data-confirm="Remove this question?" aria-label="Remove question {{ forloop.counter }}" title="Remove"><i data-lucide="trash-2"></i></button>
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+    <button class="btn btn-outline-red btn-sm btn-block" type="button" data-action="copy-questions"><i data-lucide="copy"></i> Copy Questions</button>
+  {% else %}
+    <p class="empty-line">No open questions. Every point is Confirmed or Not applicable.</p>
+  {% endif %}
+</section>
+{{ question_texts|json_script:"question-texts" }}

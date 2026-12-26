@@ -1,0 +1,76 @@
+{% extends 'base_app.html' %}
+{% block title %}Help · BriefReady{% endblock %}
+{% block page_id %}help{% endblock %}
+{% block app_content %}
+<div class="help-wrap">
+  <header class="page-head">
+    <h1 class="page-title">Help</h1>
+    <p class="page-sub">How BriefReady marks points, records answers and keeps your brief honest.</p>
+  </header>
+
+  <div class="help-grid">
+    <section class="card help-card">
+      <h2><span class="status-icon status-confirmed"><i data-lucide="check"></i></span> Confirmed</h2>
+      <p>The client clearly said it, and the exact words are in the request. Or the client gave the answer later.</p>
+      <p class="example-line">"with user login" &rarr; User login is Confirmed.</p>
+    </section>
+    <section class="card help-card">
+      <h2><span class="status-icon status-unclear"><i data-lucide="alert-circle"></i></span> Unclear</h2>
+      <p>The client mentioned it, but it can mean different things. It also stays Unclear when the quote cannot be checked against the request.</p>
+      <p class="example-line">"modern e-commerce website" &rarr; the website is Confirmed, "modern" is Unclear.</p>
+    </section>
+    <section class="card help-card">
+      <h2><span class="status-icon status-missing"><i data-lucide="x"></i></span> Missing</h2>
+      <p>This detail is needed for this project type, but the client did not mention it.</p>
+      <p class="example-line">No deadline in the message &rarr; Deadline is Missing.</p>
+    </section>
+  </div>
+
+  <section class="card help-section">
+    <h2>Proposals and who gave the answer</h2>
+    <p>On the clarification screen you record who gave each answer:</p>
+    <ul>
+      <li><strong>The client</strong> &mdash; the point becomes Confirmed and counts as 1.</li>
+      <li><strong>My suggestion</strong> &mdash; the point stays <em>Unclear (proposed)</em> until the client agrees. A suggestion on an Unclear point counts as 0.5. A suggestion on a Missing point counts as 0.</li>
+    </ul>
+    <p style="margin-top:10px;">When the client agrees to a proposal, press <strong>Client agreed</strong> in the point details. The point becomes Confirmed. Remove the proposal or the answer to go back to the previous status.</p>
+  </section>
+
+  <section class="card help-section">
+    <h2>The score</h2>
+    <p>The score shows how complete the request is, not the quality of the project.</p>
+    <ul>
+      <li>Confirmed point: 1</li>
+      <li>Unclear point: 0.5</li>
+      <li>Missing point: 0</li>
+      <li>Not applicable point: not counted</li>
+    </ul>
+    <p style="margin-top:10px;">Score = 100 &times; points earned &divide; applicable points, rounded half up. Bands: 0&ndash;49 Low, 50&ndash;74 Fair, 75&ndash;100 Good. With no applicable points the score is "Not rated".</p>
+  </section>
+
+  <section class="card help-section">
+    <h2>Vague words checked by rules</h2>
+    <p>Fixed rules look for these words. Each one becomes its own Unclear point:</p>
+    <div class="d-flex flex-wrap gap-2" style="margin:8px 0 12px;">
+      {% for word in vague_words %}<span class="find-chip">{{ word }}</span>{% endfor %}
+    </div>
+    <p>Rules also find dates and amounts. The AI analyses the meaning of the request. A code check then proves that every quote really exists in the request. The quote check proves the words exist, not that they mean what the AI says, so you always review each point.</p>
+  </section>
+
+  <section class="card help-section">
+    <h2>Privacy and storage</h2>
+    <ul>
+      <li>Your request is sent to Google Gemini for analysis. Do not paste passwords or private data.</li>
+      <li>BriefReady never opens or fetches reference links.</li>
+      <li>Briefs are tied to this browser session (30 days). Clearing browser data removes access.</li>
+      <li>BriefReady does not send messages. You copy the questions and send them from your own email or chat.</li>
+      <li>There are limits: 10 analyses per session and 30 per hour per network address.</li>
+    </ul>
+  </section>
+
+  <section class="card help-section">
+    <h2>What happens when the AI fails</h2>
+    <p>If the AI cannot answer, your text stays on the screen. Rule findings appear in a panel marked <strong>Incomplete analysis</strong> with a Retry button. Nothing is saved as a brief and no score is given.</p>
+  </section>
+</div>
+{% endblock %}

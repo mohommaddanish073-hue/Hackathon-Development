@@ -1,0 +1,125 @@
+{% if rows %}
+<div class="point-group" data-group="{{ group_key }}">
+  <h3 class="group-title group-{{ group_key }}"><i data-lucide="{{ group_icon }}"></i> {{ group_title }} ({{ rows|length }})</h3>
+  {% for r in rows %}
+  <div class="point-row{% if r.is_open %} is-open{% endif %}" data-point-row data-point-id="{{ r.id }}" data-key="{{ r.key }}" data-status="{{ r.status }}"{% if r.quote_start is not None %} data-quote-start="{{ r.quote_start }}" data-quote-end="{{ r.quote_end }}"{% endif %}>
+    <div class="point-head">
+      <button class="point-toggle" type="button" data-action="toggle-point" aria-expanded="false" aria-controls="point-detail-{{ r.id }}">
+        <span class="status-icon status-{{ r.key }}">
+          {% if r.key == 'confirmed' %}<i data-lucide="check"></i>{% elif r.key == 'missing' %}<i data-lucide="x"></i>{% elif r.key == 'na' %}<i data-lucide="minus"></i>{% else %}<i data-lucide="alert-circle"></i>{% endif %}
+        </span>
+        <span class="point-name">{{ r.name }}</span>
+        {% if not r.is_open or r.key == 'proposed' %}
+          <span class="status-chip status-chip-{{ r.key }} point-status">{{ r.label }}</span>
+        {% endif %}
+        <i class="chevron" data-lucide="chevron-down"></i>
+      </button>
+      {% if r.is_open %}
+        <a class="pill-link pill-{{ r.key }}" href="{% url 'briefs:clarify' brief.id %}?point={{ r.id }}">{% if r.status == 'missing' %}Add{% else %}Clarify{% endif %} <i data-lucide="arrow-right"></i></a>
+      {% endif %}
+    </div>
+    <div class="point-detail" id="point-detail-{{ r.id }}" hidden>
+      <div class="detail-grid">
+        <div>
+          <span class="detail-label">Value</span>
+          <p>{% if r.value %}{{ r.value }}{% else %}<span class="muted">Not stated</span>{% endif %}</p>
+        </div>
+        <div>
+          <span class="detail-label">Status</span>
+          <p><span class="status-chip status-chip-{{ r.key }}">{{ r.label }}</span></p>
+        </div>
+        {% if r.reason %}
+        <div class="detail-wide">
+          <span class="detail-label">Why</span>
+          <p>{{ r.reason }}</p>
+        </div>
+        {% endif %}
+        <div class="detail-wide">
+          <span class="detail-label">Evidence</span>
+          {% if r.answer %}
+            <p class="evidence-answer"><strong>{% if r.answer_source == 'client' %}Client's later answer{% else %}Your suggestion{% endif %}</strong>{% if r.answer_at %} <span class="muted">({{ r.answer_at|date:"j M Y" }})</span>{% endif %}: {{ r.answer }}</p>
+          {% elif r.quote %}
+            <p><span class="evidence-quote">"{{ r.quote }}"</span></p>
+          {% else %}
+            <p class="muted">Not provided in the client request.</p>
+          {% endif %}
+        </div>
+        {% if r.pending %}
+        <div class="detail-wide">
+          <span class="detail-label">Unconfirmed proposals</span>
+          {% for pr in r.pending %}
+          <div class="proposal-item">
+            <p><i data-lucide="lightbulb"></i> <span>{{ pr.text }}</span> <span class="badge-soft">Not yet agreed</span></p>
+            <div class="row-actions">
+              <button class="btn btn-soft btn-xs" type="button" data-action="proposal-agree" data-proposal-id="{{ pr.id }}" data-point-id="{{ r.id }}">Client agreed</button>
+              <button class="btn btn-soft btn-xs" type="button" data-action="proposal-remove" data-proposal-id="{{ pr.id }}" data-point-id="{{ r.id }}">Remove</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if r.agreed %}
+        <div class="detail-wide">
+          <span class="detail-label">Agreed proposals</span>
+          {% for pr in r.agreed %}
+          <div class="proposal-item agreed">
+            <p><i data-lucide="check"></i> <span>{{ pr.text }}</span> <span class="badge-ok">Client agreed</span></p>
+            <div class="row-actions">
+              <button class="btn btn-soft btn-xs" type="button" data-action="proposal-reopen" data-proposal-id="{{ pr.id }}" data-point-id="{{ r.id }}">Undo agreement</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if r.changes %}
+        <div class="detail-wide">
+          <span class="detail-label">History</span>
+          <ul class="history-list">
+            {% for c in r.changes %}
+            <li>
+              <span class="history-date">{{ c.created_at|date:"j M Y, H:i" }}</span>
+              <span class="history-actor">{{ c.actor|capfirst }}</span>
+              <span>{% if c.old_status %}{{ c.old_status }} &rarr; {% endif %}{{ c.new_status }}{% if c.new_value %} &middot; {{ c.new_value }}{% endif %}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+
+      <form class="point-edit" data-form="edit-point" data-point-id="{{ r.id }}" hidden novalidate>
+        <div class="row g-2">
+          <div class="col-12 col-sm-6">
+            <label for="edit-category-{{ r.id }}">Point name</label>
+            <input class="form-control form-control-sm" id="edit-category-{{ r.id }}" name="category" maxlength="90" value="{{ r.category }}" required>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="edit-value-{{ r.id }}">Value</label>
+            <input class="form-control form-control-sm" id="edit-value-{{ r.id }}" name="value" maxlength="600" value="{{ r.value }}">
+          </div>
+        </div>
+        <label class="check-line"><input type="checkbox" name="confirmed"> The client confirmed this value</label>
+        <p class="form-error" data-error hidden></p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary btn-xs" type="submit">Save point</button>
+          <button class="btn btn-soft btn-xs" type="button" data-action="cancel-edit-point" data-point-id="{{ r.id }}">Cancel</button>
+        </div>
+      </form>
+
+      <div class="point-actions">
+        <button class="btn btn-soft btn-xs" type="button" data-action="start-edit-point" data-point-id="{{ r.id }}"><i data-lucide="pencil"></i> Edit</button>
+        {% if r.answer and r.answer_source == 'client' %}
+        <button class="btn btn-soft btn-xs" type="button" data-action="answer-remove" data-point-id="{{ r.id }}">Remove answer</button>
+        {% endif %}
+        {% if r.status == 'na' %}
+        <button class="btn btn-soft btn-xs" type="button" data-action="point-undo-na" data-point-id="{{ r.id }}">Restore point</button>
+        {% else %}
+        <button class="btn btn-soft btn-xs" type="button" data-action="point-na" data-point-id="{{ r.id }}" data-confirm="Mark this point as not applicable? It is removed from the score and the brief. You can undo this.">Not applicable</button>
+        {% endif %}
+        <button class="btn btn-danger-soft btn-xs" type="button" data-action="point-delete" data-point-id="{{ r.id }}" data-confirm="Remove this point and its history?">Remove</button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
